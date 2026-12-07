@@ -20,7 +20,7 @@ install(PROGRAMS
 )
 
 
-install(DIRECTORY launch config
+install(DIRECTORY launch config params
   DESTINATION share/${PROJECT_NAME}
 )
 

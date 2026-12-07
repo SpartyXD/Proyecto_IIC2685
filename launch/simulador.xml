@@ -16,8 +16,8 @@
     <param name="map_file" value="$(find-pkg-share proyecto_grupo_6_2026)/config/mapa_bodega.yaml" />
   </node>
 
-  <node pkg="tf2_ros" exec="static_transform_publisher" name="base_link_to_laser" 
-  args="--x x --y y --z z --roll roll --pitch pitch --yaw yaw --frame-id base_link --child-frame-id laser" />
+  <node pkg="tf2_ros" exec="static_transform_publisher" name="base_link_to_laser"
+    args="--x 0 --y 0 --z 0 --roll 0 --pitch 0 --yaw 0 --frame-id base_link --child-frame-id laser" />
 
 
 
