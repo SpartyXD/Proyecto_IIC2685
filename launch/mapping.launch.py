@@ -24,13 +24,13 @@ def generate_launch_description():
 
     # Directorio del paquete
     package_dir = get_package_share_directory(
-        'package_name'
+        'proyecto_grupo_6_2026'
     )
 
     # Archivos de configuración
     slam_params_file = os.path.join(
         package_dir,
-        'params_dir',
+        'config',
         'mapper_params.yaml'
     )
 
