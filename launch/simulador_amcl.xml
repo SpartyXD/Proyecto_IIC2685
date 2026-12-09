@@ -6,7 +6,7 @@
     <param name="initial_y" value="0.5" />
     <param name="initial_yaw" value="0.0" />
   </node>
-
+  
   <node pkg="very_simple_robot_simulator" exec="lidar_simulator" name="lidar_simulator" >
     <param name="effective_hfov" value="181.0"/>
     <param name="view_depth" value="20.0"/>
