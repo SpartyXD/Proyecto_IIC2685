@@ -294,17 +294,21 @@ b,strong{font-weight:700;color:var(--navy)}
     <!-- Columna izquierda: P1 -->
     <div class="col" style="gap:14px">
       <!-- Act 1 · Pregunta 1 -->
-      <div class="box pad col" style="flex:1;gap:11px">
-        <div class="row" style="align-items:center;gap:10px"><span class="chip">Pregunta 1</span><span class="lbl">Dimensiones métricas</span></div>
+      <div class="box pad col" style="flex:1;gap:10px">
+        <div class="row" style="align-items:center;justify-content:space-between;gap:8px">
+          <div class="row" style="align-items:center;gap:10px"><span class="chip">Pregunta 1</span><span class="lbl">Dimensiones métricas</span></div>
+          <span class="chip sm amber">Corrección post-presentación</span>
+        </div>
         <div class="ph-q" style="margin:0">¿Qué dimensiones métricas tiene el mapa proporcionado?</div>
         <p class="xs">El mapa es una <b>grilla de ocupación</b>: cada píxel del <code>.pgm</code> es una celda cuadrada de lado <code>resolution</code>. Por lo tanto, basta multiplicar el tamaño en píxeles por la resolución.</p>
-        <div class="formula" style="font-size:14px;line-height:1.7">
+        <div class="formula" style="font-size:14px;line-height:1.65">
           ① .pgm (cabecera) → <b>727 × 408 px</b><br>
           ② .yaml → resolution = 0.05 m/pix<br>
           ③ (727 · 0.05) × (408 · 0.05)<br>
           <b>Mapa = 36.35 m × 20.40 m</b>
         </div>
         <p class="xs"><b>Ubicación en el mundo:</b> con <code>origin = [-1.9, -1.5, 0]</code> el mapa cubre <code>x ∈ [-1.9, 34.45]</code> e <code>y ∈ [-1.5, 18.90]</code> en el frame <code>world_map</code>.</p>
+        <p class="xs muted" style="font-size:12.5px"><i>* Medidas numéricas completadas como corrección post-presentación.</i></p>
       </div>
       <div class="box tint pad-sm col" style="gap:5px">
         <div class="lbl">¿Cómo lo obtuvimos?</div>
