@@ -3,55 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Proyecto Final · Introducción a ROS2 Nav2 (Plantilla)</title>
+<title>Proyecto Final · Introducción a ROS2 Nav2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <!--
-  ===================================================================
   PLANTILLA PROYECTO FINAL · IIC2685 ROBÓTICA MÓVIL (Grupo 6)
-  Basada en lab3_presentacion_v2_minimal.html + feedback del Lab 3
-  -------------------------------------------------------------------
-  · Tamaño fijo por slide: 1456 × 819 px (16:9).
-  · Busca "TODO" en este archivo para encontrar todos los placeholders
-    de respuestas, parámetros y capturas que deben completar.
-  · Clases de placeholder (reemplazar al completar cada sección):
-      - .ph       → caja de respuesta pendiente (quitar clase .ph y
-                    .ph-badge al escribir la respuesta final).
-      - .ph-inline→ texto inline pendiente dentro de tablas/fórmulas.
-      - .ph-shot  → placeholder de imagen/captura (reemplazar su
-                    contenido por <img src="..." alt="..."> y quitar
-                    la clase .ph-shot).
-  · Lección del Lab 3: TODA pregunta, criterio y cálculo exigido por
-    el enunciado debe aparecer explícitamente en las slides (no solo
-    explicado de palabra) y coincidir 100% con el código/launch real.
-  · Exportar a PDF: Chrome → Ctrl+P → "Guardar como PDF",
-    márgenes "Ninguno" y activar "Gráficos de fondo".
-  ===================================================================
+  · Actividades 1, 2, 3 y 4 completadas.
+  · Exportar a PDF: Chrome → Ctrl+P → "Guardar como PDF", márgenes "Ninguno", "Gráficos de fondo".
 -->
 <style>
 :root{
-  --navy:#13295b;
-  --blue:#1677c4;
-  --sky:#2fa0dc;
-  --sky-bg:#edf6fe;
-  --sky-line:#b6daf6;
-  --ink:#1d2b45;
-  --muted:#73839a;
-  --line:#e3e9f1;
-  --sim:#f2f4f8;
-  --sim-line:#d8dfe9;
-  --red:#d64545;
-  --red-bg:#fdf0f0;
-  --green:#1e9e5a;
-  --green-bg:#eaf7f0;
-  --amber:#b86b00;
-  --amber-bg:#fff8eb;
-  --amber-line:#f2d29b;
-  --paper:#ffffff;
-  --rail:#f5f8fc;
-  --stage:#e9edf3;
-  --stage-ink:#4b5a72;
+  --navy:#13295b;--blue:#1677c4;--sky:#2fa0dc;--sky-bg:#edf6fe;--sky-line:#b6daf6;
+  --ink:#1d2b45;--muted:#73839a;--line:#e3e9f1;--sim:#f2f4f8;--sim-line:#d8dfe9;
+  --red:#d64545;--red-bg:#fdf0f0;--green:#1e9e5a;--green-bg:#eaf7f0;
+  --amber:#b86b00;--amber-bg:#fff8eb;--amber-line:#f2d29b;
+  --paper:#ffffff;--rail:#f5f8fc;--stage:#e9edf3;--stage-ink:#4b5a72;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark){
@@ -62,17 +29,14 @@ html,body{background:var(--stage)}
 body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
 .mono,code{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
 code{font-size:.9em;color:var(--navy)}
- 
-/* visor */
+
 .deck{display:flex;flex-direction:column;align-items:center;gap:28px;padding:28px 16px 60px}
 .frame{width:min(100%,1456px);aspect-ratio:1456/819;position:relative;border-radius:10px;overflow:hidden;box-shadow:0 10px 30px rgba(10,25,60,.16)}
 .frame>.slide{position:absolute;top:0;left:0;transform-origin:0 0;transform:scale(var(--s,1))}
 .hint{font:500 12px/1.4 "JetBrains Mono",monospace;color:var(--stage-ink);letter-spacing:.06em;text-align:center;padding-top:6px}
- 
-/* slide base */
+
 .slide{width:1456px;height:819px;position:relative;background:var(--paper);overflow:hidden;color:var(--ink)}
- 
-/* rail lateral de partes (slides de contenido) */
+
 .rail{position:absolute;left:0;top:0;bottom:0;width:76px;background:var(--rail);border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:2}
 .rtab{flex:1;display:flex;align-items:center;justify-content:center;border:none;background:transparent;cursor:pointer;position:relative;border-bottom:1px solid var(--line);transition:background .15s}
 .rtab:last-child{border-bottom:none}
@@ -83,13 +47,11 @@ code{font-size:.9em;color:var(--navy)}
 .rtab.active span{color:#fff}
 .rtab.active .rn{color:#7cc4f0}
 .rtab.active::after{content:"";position:absolute;right:0;top:0;bottom:0;width:4px;background:var(--sky)}
- 
-/* cabecera minimal */
+
 .title{position:absolute;left:128px;top:40px;font-size:42px;font-weight:700;letter-spacing:-.022em;color:var(--navy);line-height:1.12}
 .sub{position:absolute;left:128px;top:94px;font:500 17px "JetBrains Mono",monospace;color:var(--blue)}
 .body{position:absolute;left:128px;right:64px;top:142px;bottom:82px}
- 
-/* barra inferior de pestañas de secciones */
+
 .secbar{position:absolute;left:128px;right:64px;bottom:24px;height:42px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding-top:10px;z-index:2}
 .stabs{display:flex;align-items:center;gap:8px}
 .stab{font:500 12.5px "JetBrains Mono",monospace;letter-spacing:.04em;color:var(--muted);padding:5px 12px;border-radius:8px;border:1px solid transparent;background:transparent;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
@@ -98,8 +60,7 @@ code{font-size:.9em;color:var(--navy)}
 .stab i{font-style:normal;opacity:.65}
 .stab.active i{color:var(--blue);opacity:1}
 .pg{font:600 12px "JetBrains Mono",monospace;color:var(--muted);letter-spacing:.08em}
- 
-/* componentes minimal */
+
 .box{background:#fff;border:1px solid var(--line);border-radius:14px}
 .box.tint{background:#f7fafd}
 .pad{padding:20px 24px}
@@ -124,31 +85,32 @@ b,strong{font-weight:700;color:var(--navy)}
 .note{border-left:3px solid var(--sky);padding:4px 0 4px 14px}
 .legend{display:flex;gap:20px;align-items:center;font:500 12.5px "JetBrains Mono",monospace;color:var(--muted)}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;vertical-align:-1px}
- 
-/* placeholders editables (quitar estas clases al completar el contenido) */
+
+/* respuestas finales */
+.qa{font-size:16px;line-height:1.5;color:var(--ink)}
+.q{font-size:16px;font-weight:700;color:var(--navy);line-height:1.35}
+
+/* placeholders (Actividades 1 y 2) */
 .ph{border:1.5px dashed #93bde3;background:#f8fbff;border-radius:12px;padding:14px 16px}
 .ph-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
 .ph-badge{font:600 10.5px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);background:var(--amber-bg);border:1px solid var(--amber-line);border-radius:6px;padding:2px 8px;white-space:nowrap}
 .ph-q{font-size:14.5px;font-weight:600;color:var(--navy);line-height:1.35;margin-bottom:6px}
 .ph-body{font-size:14px;line-height:1.48;color:#556780}
 .ph-inline{display:inline-block;font:500 13px "JetBrains Mono",monospace;color:var(--amber);background:var(--amber-bg);border:1px dashed var(--amber-line);border-radius:5px;padding:1px 7px}
- 
-/* tablas limpias */
+
 .tbl{width:100%;border-collapse:collapse;font-size:14.5px}
 .tbl th{font:600 11px "JetBrains Mono",monospace;letter-spacing:.13em;color:var(--muted);text-align:left;padding:0 10px 8px;border-bottom:1px solid var(--line);text-transform:uppercase}
 .tbl td{padding:9px 10px;border-bottom:1px solid #eef2f7;vertical-align:middle}
 .tbl tr:last-child td{border-bottom:none}
 .tbl td.c{font:500 13px "JetBrains Mono",monospace;color:var(--navy);white-space:nowrap}
- 
-/* capturas y placeholders de captura */
+
 .shot{border:1px solid var(--line);border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;padding:8px;overflow:hidden}
 .shot img{width:100%;height:100%;object-fit:contain}
 .shot.ph-shot{border:2px dashed #93bde3;background:linear-gradient(180deg,#f9fcff 0%,#f2f7fd 100%);flex-direction:column;gap:10px;text-align:center;padding:22px}
 .shot.ph-shot .ph-icon{width:46px;height:46px;border-radius:12px;background:#e4f1fc;color:var(--blue);display:flex;align-items:center;justify-content:center}
 .shot.ph-shot .ph-title{font:600 15px "Inter",sans-serif;color:var(--navy)}
 .shot.ph-shot .ph-desc{font:500 13px/1.45 "JetBrains Mono",monospace;color:var(--muted);max-width:440px}
- 
-/* portada general y portadas por parte */
+
 .cover{background:var(--navy)!important;color:#fff}
 .cover::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.06) 1.2px,transparent 1.4px);background-size:32px 32px;pointer-events:none}
 .cover .eyebrow{position:absolute;left:88px;top:76px;font:500 14px "JetBrains Mono",monospace;letter-spacing:.18em;color:#7cc4f0;display:flex;align-items:center;gap:12px}
@@ -158,15 +120,13 @@ b,strong{font-weight:700;color:var(--navy)}
 .cover .bar{position:absolute;left:88px;width:68px;height:4px;border-radius:2px;background:var(--sky)}
 .cover .who{position:absolute;left:88px;bottom:48px;font:400 14.5px "JetBrains Mono",monospace;color:#9fb1cf;letter-spacing:.08em}
 .cover .pg{position:absolute;right:64px;bottom:46px;color:#9fb1cf}
- 
-/* índice en portada principal (4 actividades) */
+
 .roadmap{position:absolute;left:88px;right:88px;bottom:122px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .rm-item{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);border-radius:12px;padding:15px 18px}
 .rm-item .k{font:600 11.5px "JetBrains Mono",monospace;color:#7cc4f0;letter-spacing:.14em;margin-bottom:5px}
 .rm-item .v{font:600 17px Inter,sans-serif;color:#fff}
 .rm-item .d{font:400 12.5px "JetBrains Mono",monospace;color:#9fb1cf;margin-top:4px}
- 
-/* portada de parte */
+
 .part-cover .ghost{position:absolute;right:90px;top:50%;transform:translateY(-54%);font:800 320px/1 "Inter",sans-serif;letter-spacing:-.05em;color:rgba(255,255,255,.06);user-select:none;pointer-events:none}
 .part-cover .p-pills{position:absolute;left:88px;top:74px;display:flex;gap:10px}
 .part-cover .p-pill{font:600 12px "JetBrains Mono",monospace;letter-spacing:.12em;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);color:#8ca2c4}
@@ -176,11 +136,10 @@ b,strong{font-weight:700;color:var(--navy)}
 .part-cover .p-secs{position:absolute;left:88px;right:88px;bottom:108px;display:flex;gap:12px}
 .part-cover .p-sec{flex:1;border-top:2px solid rgba(255,255,255,.22);padding-top:12px;font:500 14px "JetBrains Mono",monospace;color:#cfe0f7}
 .part-cover .p-sec span{display:block;font-size:11.5px;color:#7cc4f0;margin-bottom:4px;letter-spacing:.12em}
- 
-/* checklist compacto */
+
 .chk{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14.5px}
 .chk .dot{width:10px;height:10px;border-radius:50%;background:var(--sky);flex:none}
- 
+
 @media print{
   @page{size:1456px 819px;margin:0}
   html,body{background:#fff}
@@ -194,14 +153,13 @@ b,strong{font-weight:700;color:var(--navy)}
 </head>
 <body>
 <main class="deck" id="deck">
- 
+
 <!-- ==================== PORTADA GENERAL ==================== -->
 <section class="slide cover" data-part="0">
   <div class="eyebrow">IIC2685 · ROBÓTICA MÓVIL · PROYECTO FINAL</div>
   <h1>Introducción a<br>ROS2 Nav2</h1>
   <div class="bar" style="top:276px"></div>
   <div class="cover-sub">Simulador · SLAM Toolbox · AMCL · Navigation2</div>
-  <!-- Ilustración técnica: mapa de bodega + ruta planificada + partículas AMCL -->
   <svg style="position:absolute;right:96px;top:92px" width="420" height="390" viewBox="0 0 440 410" aria-hidden="true">
     <g fill="none" stroke="#3f6aa6" stroke-width="2" opacity=".82">
       <rect x="30" y="26" width="380" height="350" rx="4"/>
@@ -210,21 +168,17 @@ b,strong{font-weight:700;color:var(--navy)}
       <rect x="92" y="220" width="96" height="86" rx="3"/>
       <rect x="248" y="220" width="102" height="86" rx="3"/>
     </g>
-    <!-- Ruta global planeada -->
     <path d="M62 342 C62 270 62 184 140 184 H218 V120 C218 58 290 58 372 58" fill="none" stroke="#2fa0dc" stroke-width="3" stroke-dasharray="8 6"/>
-    <!-- Pose inicial + nube AMCL -->
     <g fill="#7cc4f0" opacity=".55">
       <circle cx="52" cy="336" r="2.4"/><circle cx="72" cy="348" r="2.4"/><circle cx="58" cy="354" r="2.4"/><circle cx="70" cy="332" r="2.4"/><circle cx="48" cy="346" r="2.4"/>
     </g>
     <circle cx="62" cy="342" r="14" fill="none" stroke="#7cc4f0" stroke-width="1.5" stroke-dasharray="3 3"/>
     <circle cx="62" cy="342" r="7.5" fill="#7cc4f0"/>
-    <!-- Rayos LIDAR -->
     <g stroke="#5d8fca" stroke-width="1.1" opacity=".5">
       <line x1="218" y1="184" x2="188" y2="146"/><line x1="218" y1="184" x2="248" y2="146"/>
       <line x1="218" y1="184" x2="188" y2="220"/><line x1="218" y1="184" x2="248" y2="220"/>
     </g>
     <circle cx="218" cy="184" r="6" fill="#5d8fca"/>
-    <!-- Goal -->
     <circle cx="372" cy="58" r="11" fill="none" stroke="#2fa0dc" stroke-width="2.5"/>
     <circle cx="372" cy="58" r="4.5" fill="#ffffff"/>
   </svg>
@@ -236,7 +190,7 @@ b,strong{font-weight:700;color:var(--navy)}
   </div>
   <div class="who">Grupo 6 · Matias Oteiza · Edmundo Teuber · Aldo Zamora · 11 de diciembre de 2026</div>
 </section>
- 
+
 <!-- ==================== ACTIVIDAD 01 · PORTADA ==================== -->
 <section class="slide cover part-cover" data-part="1" data-cover="1">
   <div class="p-pills">
@@ -345,12 +299,12 @@ b,strong{font-weight:700;color:var(--navy)}
         <div class="ph-q" style="margin:0">¿Qué dimensiones métricas tiene el mapa proporcionado?</div>
         <p class="xs">El mapa es una <b>grilla de ocupación</b>: cada píxel del <code>.pgm</code> es una celda cuadrada de lado <code>resolution</code>. Por lo tanto, basta multiplicar el tamaño en píxeles por la resolución.</p>
         <div class="formula" style="font-size:14px;line-height:1.7">
-          ① .pgm (cabecera) → <span class="ph-inline">[ancho_px]</span> × <span class="ph-inline">[alto_px]</span> px<br>
+          ① .pgm (cabecera) → <b>727 × 408 px</b><br>
           ② .yaml → resolution = 0.05 m/pix<br>
-          ③ (<span class="ph-inline">[ancho_px]</span>·0.05) × (<span class="ph-inline">[alto_px]</span>·0.05)<br>
-          <b>Mapa = <span class="ph-inline">[W]</span> m × <span class="ph-inline">[H]</span> m</b>
+          ③ (727 · 0.05) × (408 · 0.05)<br>
+          <b>Mapa = 36.35 m × 20.40 m</b>
         </div>
-        <p class="xs"><b>Ubicación en el mundo:</b> con <code>origin = [-1.9, -1.5, 0]</code> el mapa cubre <code>x ∈ [-1.9, -1.9+W]</code> e <code>y ∈ [-1.5, -1.5+H]</code> en el frame <code>world_map</code>.</p>
+        <p class="xs"><b>Ubicación en el mundo:</b> con <code>origin = [-1.9, -1.5, 0]</code> el mapa cubre <code>x ∈ [-1.9, 34.45]</code> e <code>y ∈ [-1.5, 18.90]</code> en el frame <code>world_map</code>.</p>
       </div>
       <div class="box tint pad-sm col" style="gap:5px">
         <div class="lbl">¿Cómo lo obtuvimos?</div>
@@ -462,10 +416,11 @@ b,strong{font-weight:700;color:var(--navy)}
     <div class="p-sec"><span>2.1</span>Arquitectura</div>
     <div class="p-sec"><span>2.2</span>Config. y archivos (P1–P2)</div>
     <div class="p-sec"><span>2.3</span>Resolución y frames (P3–P5)</div>
-    <div class="p-sec"><span>2.4</span>Mapa generado</div>
+    <div class="p-sec"><span>2.4</span>Iteraciones (1–4)</div>
+    <div class="p-sec"><span>2.5</span>Mapa final</div>
   </div>
 </section>
- 
+
 <!-- 2.1 ARQUITECTURA MAPPING -->
 <section class="slide" data-part="2" data-sec="Arquitectura">
   <h2 class="title">mapping.launch.py</h2>
@@ -500,161 +455,200 @@ b,strong{font-weight:700;color:var(--navy)}
       <!-- slam_toolbox -> /tf (map->odom) -> rviz -->
       <path class="e2" d="M840 206 C875 206 880 248 918 248" marker-end="url(#a2)"/>
       <path class="e2" d="M1080 248 C1115 248 1130 136 1158 124" marker-end="url(#a2)"/>
- 
+
       <!-- Nodos -->
       <g class="no2"><rect x="30" y="44" width="220" height="44" rx="7"/><text x="140" y="71" text-anchor="middle">teleop / recorrido SLAM</text></g>
       <g class="ns2"><rect x="30" y="212" width="220" height="48" rx="7"/><text x="140" y="241" text-anchor="middle">Simulador + TF2 (Act 1)</text></g>
       <g class="ns2"><rect x="615" y="44" width="210" height="44" rx="7"/><text x="720" y="71" text-anchor="middle">mapper_params.yaml</text></g>
- 
+
       <g class="no2"><rect x="600" y="170" width="240" height="48" rx="7"/><text x="720" y="199" text-anchor="middle">async_slam_toolbox_node</text></g>
       <text class="pr2" x="720" y="238" text-anchor="middle">mode: mapping · autostart lifecycle</text>
- 
+
       <g class="ns2"><rect x="1160" y="88" width="170" height="48" rx="7"/><text x="1245" y="117" text-anchor="middle">RViz2</text></g>
+      <text class="pr2" x="1245" y="152" text-anchor="middle">Fixed Frame: map</text>
+
+      <g class="no2"><rect x="1160" y="244" width="170" height="48" rx="7"/><text x="1245" y="273" text-anchor="middle">map_saver_cli</text></g>
+      <text class="pr2" x="1245" y="310" text-anchor="middle">→ my_first_slam_map.*</text>
+
+      <!-- Tópicos -->
+      <g class="tp2"><rect x="65" y="128" width="150" height="44" rx="20"/><text class="t" x="140" y="147" text-anchor="middle">/cmd_vel</text><text class="y" x="140" y="163" text-anchor="middle">Twist</text></g>
+      <g class="tp2"><rect x="340" y="116" width="170" height="44" rx="20"/><text class="t" x="425" y="135" text-anchor="middle">/scan</text><text class="y" x="425" y="151" text-anchor="middle">LaserScan</text></g>
+      <g class="tp2"><rect x="340" y="236" width="170" height="44" rx="20"/><text class="t" x="425" y="255" text-anchor="middle">/odom · /tf</text><text class="y" x="425" y="271" text-anchor="middle">odom → base_link → laser</text></g>
+      <g class="tp2"><rect x="920" y="116" width="160" height="44" rx="20"/><text class="t" x="1000" y="135" text-anchor="middle">/map</text><text class="y" x="1000" y="151" text-anchor="middle">OccupancyGrid</text></g>
+      <g class="tp2"><rect x="920" y="226" width="160" height="44" rx="20"/><text class="t" x="1000" y="245" text-anchor="middle">/tf</text><text class="y" x="1000" y="261" text-anchor="middle">map → odom</text></g>
+    </svg></div>
+    <div class="row" style="justify-content:space-between;align-items:center">
+      <div class="legend">
+        <span><i style="background:var(--navy)"></i>Nodos de mapeo / guardado</span>
+        <span><i style="background:var(--sim);border:1px solid var(--sim-line)"></i>Simulador / config / RViz2</span>
         <span><i style="background:var(--sky-bg);border:1px solid var(--sky-line)"></i>Tópicos</span>
       </div>
       <span class="chip sm">ros2 launch proyecto_grupo_6_2026 mapping.launch.py</span>
     </div>
   </div>
 </section>
- 
+
 <!-- 2.2 CONFIGURACIÓN Y ARCHIVOS (P1 Y P2) -->
 <section class="slide" data-part="2" data-sec="Config. y archivos">
   <h2 class="title">Configuración y archivos generados</h2>
-  <div class="sub">Actividad 2 · Preguntas 1 y 2 · mapping.launch.py, mapper_params.yaml y map_saver_cli</div>
-  <div class="body" style="display:grid;grid-template-columns:1.15fr 1fr;gap:24px;align-items:stretch">
-    <!-- TODO: Act 2 · Pregunta 1 — Detallar modificaciones concretas en mapping.launch.py y mapper_params.yaml (y CMakeLists si aplica) -->
-    <div class="ph col" style="gap:14px">
-      <div class="ph-head">
+  <div class="sub">Actividad 2 · Preguntas 1 y 2</div>
+  <div class="body" style="display:grid;grid-template-columns:1.12fr 1fr;gap:28px;align-items:stretch">
+    <!-- Pregunta 1 -->
+    <div class="box pad col" style="gap:18px;padding:24px 26px">
+      <div class="row" style="align-items:center;gap:12px">
         <span class="chip">Pregunta 1</span>
-        <span class="ph-badge">TODO · RESPUESTA</span>
+        <span class="lbl">Cambios para levantar SLAM</span>
       </div>
-      <div class="ph-q">¿Qué modificaciones realizaron para levantar async_slam_toolbox_node vía mapping.launch.py y mapper_params.yaml?</div>
-      <div class="box pad-sm col" style="gap:6px">
+      <div class="box tint col" style="flex:1;justify-content:center;gap:8px;padding:18px 22px">
         <div class="lbl">mapping.launch.py</div>
-        <p class="ph-body">[TODO: cambios en nombre del paquete <code>get_package_share_directory(...)</code>, ruta hacia <code>config/mapper_params.yaml</code>, argumentos, etc.]</p>
+        <p style="font-size:17px;line-height:1.45"><code>'package_name'</code> → <b><code>'proyecto_grupo_6_2026'</code></b></p>
+        <p style="font-size:17px;line-height:1.45"><code>'params_dir'</code> → <b><code>'config'</code></b></p>
       </div>
-      <div class="box pad-sm col" style="gap:6px">
+      <div class="box tint col" style="flex:1;justify-content:center;gap:8px;padding:18px 22px">
         <div class="lbl">mapper_params.yaml</div>
-        <p class="ph-body">[TODO: cambios realizados o parámetros clave verificados — ej. frames, tópico <code>/scan</code>, <code>use_sim_time</code>, <code>resolution</code>, etc.]</p>
+        <p style="font-size:17px;line-height:1.45">Sin cambios obligatorios</p>
+        <p class="small muted">Ajuste opcional: <code>map_update_interval: 2.0 → 1.0</code></p>
       </div>
-      <div class="box pad-sm col" style="gap:6px">
-        <div class="lbl">CMakeLists.txt / instalación</div>
-        <p class="ph-body">[TODO: si instalaron directorios <code>launch/</code> y <code>config/</code> para que <code>ros2 launch</code> los encuentre.]</p>
+      <div class="box tint col" style="flex:1;justify-content:center;gap:8px;padding:18px 22px">
+        <div class="lbl">CMakeLists.txt</div>
+        <p style="font-size:16.5px;line-height:1.45"><code>install(DIRECTORY launch config …)</code></p>
       </div>
     </div>
- 
-    <!-- TODO: Act 2 · Pregunta 2 — Indicar los archivos generados por map_saver_cli y qué almacena cada uno -->
-    <div class="ph col" style="gap:14px">
-      <div class="ph-head">
+
+    <!-- Pregunta 2 -->
+    <div class="box pad col" style="gap:18px;padding:24px 26px">
+      <div class="row" style="align-items:center;gap:12px">
         <span class="chip">Pregunta 2</span>
-        <span class="ph-badge">TODO · RESPUESTA</span>
+        <span class="lbl">Salida de map_saver_cli</span>
       </div>
-      <div class="ph-q">¿Qué archivos se generan luego de ejecutar map_saver_cli?</div>
-      <div class="formula" style="font-size:13.5px">ros2 run nav2_map_server map_saver_cli -f my_first_slam_map</div>
-      <div class="box pad-sm col" style="gap:6px">
-        <div class="row" style="align-items:center;gap:8px"><span class="chip sm dark">Archivo 1</span><span class="ph-inline">[TODO: nombre y extensión]</span></div>
-        <p class="ph-body">[TODO: explicar qué contiene — imagen en escala de grises de celdas libres/ocupadas/desconocidas.]</p>
+      <div class="formula" style="font-size:13px;padding:13px 16px;white-space:nowrap">ros2 run nav2_map_server map_saver_cli -f my_first_slam_map</div>
+      <div class="box tint col" style="flex:1;justify-content:center;gap:10px;padding:18px 22px">
+        <div class="row" style="align-items:center;gap:10px"><span class="chip sm dark">.pgm</span><b style="font-size:17px"><code>my_first_slam_map.pgm</code></b></div>
+        <p style="font-size:16.5px;line-height:1.45">Grilla de ocupación en escala de grises <span class="muted">(libre / ocupado / desconocido)</span>.</p>
       </div>
-      <div class="box pad-sm col" style="gap:6px">
-        <div class="row" style="align-items:center;gap:8px"><span class="chip sm dark">Archivo 2</span><span class="ph-inline">[TODO: nombre y extensión]</span></div>
-        <p class="ph-body">[TODO: explicar qué metadatos almacena para georreferenciar el mapa.]</p>
+      <div class="box tint col" style="flex:1;justify-content:center;gap:10px;padding:18px 22px">
+        <div class="row" style="align-items:center;gap:10px"><span class="chip sm dark">.yaml</span><b style="font-size:17px"><code>my_first_slam_map.yaml</code></b></div>
+        <p style="font-size:16.5px;line-height:1.45">Metadatos: <code>image</code>, <code>resolution</code>, <code>origin</code> y umbrales.</p>
       </div>
     </div>
   </div>
 </section>
- 
+
 <!-- 2.3 RESOLUCIÓN Y FRAMES (P3, P4 Y P5) -->
 <section class="slide" data-part="2" data-sec="Resolución y frames">
   <h2 class="title">Resolución y sistema de coordenadas</h2>
-  <div class="sub">Actividad 2 · Preguntas 3, 4 y 5 · resolución [m/pix] y fixed frame map vs. world_map</div>
-  <div class="body" style="display:grid;grid-template-columns:1fr 1.15fr;gap:24px;align-items:stretch">
+  <div class="sub">Actividad 2 · Preguntas 3, 4 y 5</div>
+  <div class="body" style="display:grid;grid-template-columns:1fr 1.15fr;gap:28px;align-items:stretch">
     <!-- Columna izquierda: P3 y P4 -->
-    <div class="col" style="gap:16px">
-      <!-- TODO: Act 2 · Pregunta 3 -->
-      <div class="ph col" style="gap:10px">
-        <div class="ph-head">
+    <div class="col" style="gap:20px">
+      <!-- Pregunta 3 -->
+      <div class="box pad col" style="gap:14px;padding:22px 26px">
+        <div class="row" style="align-items:center;gap:12px">
           <span class="chip">Pregunta 3</span>
-          <span class="ph-badge">TODO · RESPUESTA</span>
+          <span class="lbl">Resolución</span>
         </div>
-        <div class="ph-q">¿Cuál es la resolución del mapa generado ([m/pix])?</div>
-        <div class="formula">resolution = <span class="ph-inline">[TODO: valor]</span> m/pix</div>
-        <p class="ph-body">[TODO: indicar dónde se verifica este valor — archivo <code>.yaml</code> generado y <code>mapper_params.yaml</code>.]</p>
+        <div class="formula" style="font-size:21px;text-align:center;padding:16px 18px"><b>0.05 m/pix</b> <span class="muted" style="font-size:14.5px">· 5 cm/celda</span></div>
+        <p class="small muted">Definida en <code>mapper_params.yaml</code> y el <code>.yaml</code> generado.</p>
       </div>
- 
-      <!-- TODO: Act 2 · Pregunta 4 -->
-      <div class="ph col" style="flex:1;gap:10px">
-        <div class="ph-head">
+
+      <!-- Pregunta 4 -->
+      <div class="box pad col" style="flex:1;justify-content:space-between;gap:14px;padding:22px 26px">
+        <div class="row" style="align-items:center;gap:12px">
           <span class="chip">Pregunta 4</span>
-          <span class="ph-badge">TODO · RESPUESTA</span>
+          <span class="lbl">Cambiar resolución</span>
         </div>
-        <div class="ph-q">¿Cómo podría generar el mismo mapa pero con otra resolución?</div>
-        <p class="ph-body">[TODO: indicar qué parámetro y en qué archivo modificar (<code>mapper_params.yaml</code> → <code>resolution</code>), recompilar/relanzar y comentar brevemente el compromiso entre precisión y costo computacional.]</p>
+        <div class="col" style="gap:14px">
+          <div class="box tint row" style="align-items:center;gap:14px;padding:14px 18px">
+            <span class="num">1</span>
+            <p style="font-size:16.5px;line-height:1.4"><b>Re-mapeo:</b> editar <code>resolution</code> en <code>mapper_params.yaml</code> y repetir SLAM.</p>
+          </div>
+          <div class="box tint row" style="align-items:center;gap:14px;padding:14px 18px">
+            <span class="num" style="background:var(--muted)">2</span>
+            <p style="font-size:16.5px;line-height:1.4"><b>Postprocesado:</b> reescalar <code>.pgm</code> y ajustar <code>.yaml</code>.</p>
+          </div>
+        </div>
+        <p class="small muted">Menor valor → +detalle espacial, +cómputo.</p>
       </div>
     </div>
- 
+
     <!-- Columna derecha: P5 + esquema TF -->
-    <div class="col" style="gap:16px">
-      <!-- TODO: Act 2 · Pregunta 5 -->
-      <div class="ph col" style="flex:1;gap:12px">
-        <div class="ph-head">
-          <span class="chip">Pregunta 5</span>
-          <span class="ph-badge">TODO · RESPUESTA</span>
+    <div class="box pad col" style="gap:20px;padding:24px 26px">
+      <div class="row" style="align-items:center;gap:12px">
+        <span class="chip">Pregunta 5</span>
+        <span class="lbl">Fixed Frame: map vs. world_map</span>
+      </div>
+      <div class="col" style="flex:1;justify-content:center;gap:16px">
+        <div class="box tint" style="padding:20px 22px">
+          <p style="font-size:17.5px;line-height:1.45"><b><code>map</code></b> está en el árbol <code>map → odom → base_link → laser</code>.</p>
         </div>
-        <div class="ph-q">¿Por qué el sistema de coordenadas fijo debe establecerse como <code>map</code> y no como <code>world_map</code>?</div>
-        <p class="ph-body">[TODO: explicar qué árbol TF publica <code>slam_toolbox</code> (<code>map → odom → base_link</code>), qué representa <code>world_map</code> (mapa ground-truth del simulador, desconectado de <code>map</code>/<code>odom</code> durante SLAM) y qué ocurre en RViz si se deja <code>world_map</code>.]</p>
-        <div class="box tint" style="padding:12px 14px;margin-top:auto">
-          <svg viewBox="0 0 540 112" width="100%" style="display:block" font-family="Inter, sans-serif">
-            <defs><marker id="tf2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2fa0dc"/></marker></defs>
-            <!-- Rama SLAM -->
-            <rect x="8" y="10" width="90" height="34" rx="8" fill="#13295b"/><text x="53" y="32" text-anchor="middle" style="font:600 13px 'JetBrains Mono',monospace;fill:#fff">map</text>
-            <path d="M98 27 H148" stroke="#2fa0dc" stroke-width="2" marker-end="url(#tf2)"/>
-            <text x="123" y="18" text-anchor="middle" style="font:600 10px 'JetBrains Mono',monospace;fill:#1677c4">SLAM</text>
-            <rect x="150" y="10" width="96" height="34" rx="8" fill="#e8f4fe" stroke="#9fd0f3"/><text x="198" y="32" text-anchor="middle" style="font:600 13px 'JetBrains Mono',monospace;fill:#13295b">odom</text>
-            <path d="M246 27 H294" stroke="#2fa0dc" stroke-width="2" marker-end="url(#tf2)"/>
-            <rect x="296" y="10" width="112" height="34" rx="8" fill="#e8f4fe" stroke="#9fd0f3"/><text x="352" y="32" text-anchor="middle" style="font:600 13px 'JetBrains Mono',monospace;fill:#13295b">base_link</text>
-            <path d="M408 27 H446" stroke="#2fa0dc" stroke-width="2" marker-end="url(#tf2)"/>
-            <rect x="448" y="10" width="84" height="34" rx="8" fill="#e8f4fe" stroke="#9fd0f3"/><text x="490" y="32" text-anchor="middle" style="font:600 13px 'JetBrains Mono',monospace;fill:#13295b">laser</text>
-            <!-- world_map separado -->
-            <rect x="8" y="68" width="118" height="34" rx="8" fill="#fdf0f0" stroke="#f2c2c2"/><text x="67" y="90" text-anchor="middle" style="font:600 13px 'JetBrains Mono',monospace;fill:#d64545">world_map</text>
-            <text x="142" y="89" style="font:500 12px 'JetBrains Mono',monospace;fill:#d64545">✕ sin TF hacia odom durante SLAM</text>
-          </svg>
+        <div class="box" style="background:var(--red-bg);border-color:#f2c2c2;padding:20px 22px">
+          <p style="font-size:17.5px;line-height:1.45"><b><code>world_map</code></b> no pertenece al árbol → sin TF para mostrar <code>/map</code> y los tópicos.</p>
         </div>
+      </div>
+      <div class="box tint" style="padding:22px 20px">
+        <svg viewBox="0 0 540 124" width="100%" style="display:block" font-family="Inter, sans-serif">
+          <defs><marker id="tf2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2fa0dc"/></marker></defs>
+          <!-- Rama SLAM -->
+          <rect x="8" y="12" width="90" height="38" rx="8" fill="#13295b"/><text x="53" y="36" text-anchor="middle" style="font:600 13.5px 'JetBrains Mono',monospace;fill:#fff">map</text>
+          <path d="M98 31 H148" stroke="#2fa0dc" stroke-width="2.2" marker-end="url(#tf2)"/>
+          <text x="123" y="21" text-anchor="middle" style="font:600 10.5px 'JetBrains Mono',monospace;fill:#1677c4">SLAM</text>
+          <rect x="150" y="12" width="96" height="38" rx="8" fill="#e8f4fe" stroke="#9fd0f3"/><text x="198" y="36" text-anchor="middle" style="font:600 13.5px 'JetBrains Mono',monospace;fill:#13295b">odom</text>
+          <path d="M246 31 H294" stroke="#2fa0dc" stroke-width="2.2" marker-end="url(#tf2)"/>
+          <rect x="296" y="12" width="112" height="38" rx="8" fill="#e8f4fe" stroke="#9fd0f3"/><text x="352" y="36" text-anchor="middle" style="font:600 13.5px 'JetBrains Mono',monospace;fill:#13295b">base_link</text>
+          <path d="M408 31 H446" stroke="#2fa0dc" stroke-width="2.2" marker-end="url(#tf2)"/>
+          <rect x="448" y="12" width="84" height="38" rx="8" fill="#e8f4fe" stroke="#9fd0f3"/><text x="490" y="36" text-anchor="middle" style="font:600 13.5px 'JetBrains Mono',monospace;fill:#13295b">laser</text>
+          <!-- world_map separado -->
+          <rect x="8" y="76" width="118" height="38" rx="8" fill="#fdf0f0" stroke="#f2c2c2"/><text x="67" y="100" text-anchor="middle" style="font:600 13.5px 'JetBrains Mono',monospace;fill:#d64545">world_map</text>
+          <text x="142" y="100" style="font:500 12.5px 'JetBrains Mono',monospace;fill:#d64545">✕ fuera del árbol TF durante SLAM</text>
+        </svg>
       </div>
     </div>
   </div>
 </section>
- 
-<!-- 2.4 MAPA GENERADO -->
-<section class="slide" data-part="2" data-sec="Mapa generado">
+
+<!-- 2.4 ITERACIONES DE MAPEO (1 A 4) -->
+<section class="slide" data-part="2" data-sec="Iteraciones (1–4)">
+  <h2 class="title">Iteraciones de mapeo</h2>
+  <div class="sub">Actividad 2 · my_first_slam_map → map4</div>
+  <div class="body" style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:18px 22px">
+    <div class="col" style="gap:8px;min-height:0">
+      <div class="shot" style="flex:1;min-height:0;background:#cdcdcd"><img src="img/slam_1_map.png" alt="my_first_slam_map" style="image-rendering:pixelated"></div>
+      <div class="row" style="align-items:center;gap:8px"><span class="num" style="width:22px;height:22px;font-size:11px">1</span><code class="xs">my_first_slam_map</code></div>
+    </div>
+    <div class="col" style="gap:8px;min-height:0">
+      <div class="shot" style="flex:1;min-height:0;background:#cdcdcd"><img src="img/slam_2_map2.png" alt="my_first_slam_map2" style="image-rendering:pixelated"></div>
+      <div class="row" style="align-items:center;gap:8px"><span class="num" style="width:22px;height:22px;font-size:11px">2</span><code class="xs">my_first_slam_map2</code></div>
+    </div>
+    <div class="col" style="gap:8px;min-height:0">
+      <div class="shot" style="flex:1;min-height:0;background:#cdcdcd"><img src="img/slam_3_map3.png" alt="my_first_slam_map3" style="image-rendering:pixelated"></div>
+      <div class="row" style="align-items:center;gap:8px"><span class="num" style="width:22px;height:22px;font-size:11px">3</span><code class="xs">my_first_slam_map3</code></div>
+    </div>
+    <div class="col" style="gap:8px;min-height:0">
+      <div class="shot" style="flex:1;min-height:0;background:#cdcdcd"><img src="img/slam_4_map4.png" alt="my_first_slam_map4" style="image-rendering:pixelated"></div>
+      <div class="row" style="align-items:center;gap:8px"><span class="num" style="width:22px;height:22px;font-size:11px">4</span><code class="xs">my_first_slam_map4</code></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2.5 MAPA FINAL GENERADO (DEFAULT_BEST) -->
+<section class="slide" data-part="2" data-sec="Mapa final">
   <h2 class="title">Mapa generado de la bodega</h2>
-  <div class="sub">Actividad 2 · Reporte · ambiente completo mapeado con slam_toolbox</div>
-  <div class="body col" style="gap:14px">
-    <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:22px;flex:1;min-height:0">
-      <!-- TODO: Act 2 · Reporte — Insertar imagen del mapa generado (my_first_slam_map.pgm / PNG) -->
-      <div class="col" style="gap:8px;min-height:0">
-        <div class="shot ph-shot" style="flex:1;min-height:0">
-          <div class="ph-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="M21 15l-5-5L5 19"/></svg></div>
-          <div class="ph-title">TODO · Captura obligatoria: Mapa completo generado</div>
-          <div class="ph-desc">Insertar imagen del mapa final guardado por map_saver_cli (my_first_slam_map.pgm convertido a PNG).</div>
-        </div>
-        <p class="xs"><span class="num" style="width:22px;height:22px;font-size:11px;margin-right:8px">1</span>Mapa resultante · <code>my_first_slam_map</code></p>
-      </div>
- 
-      <!-- TODO: opcional — Comparación con mapa_bodega.pgm o vista en RViz -->
-      <div class="col" style="gap:8px;min-height:0">
-        <div class="shot ph-shot" style="flex:1;min-height:0">
-          <div class="ph-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="M21 15l-5-5L5 19"/></svg></div>
-          <div class="ph-title">TODO · Comparación / Vista en RViz2</div>
-          <div class="ph-desc">Opcional: captura de RViz2 al finalizar el recorrido o mapa original (mapa_bodega) para contrastar fidelidad.</div>
-        </div>
-        <p class="xs"><span class="num" style="width:22px;height:22px;font-size:11px;margin-right:8px">2</span>Referencia / RViz2</p>
+  <div class="sub">Actividad 2 · my_first_slam_map_default_best</div>
+  <div class="body col" style="gap:16px">
+    <div class="shot" style="flex:1;min-height:0;background:#cdcdcd;padding:14px">
+      <img src="img/slam_5_default_best.png" alt="my_first_slam_map_default_best" style="image-rendering:pixelated">
+    </div>
+    <div class="row" style="justify-content:space-between;align-items:center">
+      <span class="chip green">default_best</span>
+      <div class="row" style="align-items:center;gap:10px">
+        <span class="chip sm">706 × 410 px</span>
+        <span class="chip sm">0.05 m/pix</span>
+        <span class="chip sm">origin [-1.84, -1.68, 0]</span>
       </div>
     </div>
-    <!-- TODO: nota corta con calidad del mapeo / observaciones -->
-    <div class="note"><p class="xs"><b>Observación:</b> <span class="ph-inline">[TODO: comentar brevemente cobertura, alineación de paredes, cierre de lazos o método de recorrido usado.]</span></p></div>
   </div>
 </section>
- 
+
 <!-- ==================== ACTIVIDAD 03 · PORTADA ==================== -->
 <section class="slide cover part-cover" data-part="3" data-cover="3">
   <div class="p-pills">
@@ -667,285 +661,112 @@ b,strong{font-weight:700;color:var(--navy)}
   <h1>Localización con AMCL</h1>
   <div class="p-sub">simulador_amcl.xml · Adaptive Monte Carlo Localization y Lifecycle</div>
   <div class="p-secs">
-    <div class="p-sec"><span>3.1</span>Arquitectura</div>
-    <div class="p-sec"><span>3.2</span>AMCL y params (P1–P2)</div>
-    <div class="p-sec"><span>3.3</span>Lifecycle (P3–P5)</div>
-    <div class="p-sec"><span>3.4</span>Pose y análisis</div>
-    <div class="p-sec"><span>3.5</span>Visualización</div>
+    <div class="p-sec"><span>3.1</span>AMCL y parámetros (P1–P2)</div>
+    <div class="p-sec"><span>3.2</span>Lifecycle Node (P3–P5)</div>
+    <div class="p-sec"><span>3.3</span>Reporte y pose en RViz</div>
   </div>
 </section>
- 
-<!-- 3.1 ARQUITECTURA AMCL -->
-<section class="slide" data-part="3" data-sec="Arquitectura">
-  <h2 class="title">simulador_amcl.xml</h2>
-  <div class="sub">Integración del localizador nav2_amcl con el simulador y RViz2</div>
-  <div class="body col" style="justify-content:center;gap:16px">
-    <div class="box tint" style="padding:16px 18px"><svg viewBox="0 0 1360 390" width="100%" style="display:block" font-family="Inter, sans-serif">
-      <defs>
-        <marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7f97b6"/></marker>
-        <marker id="a3b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2fa0dc"/></marker>
-      </defs>
-      <style>
-        .e3{fill:none;stroke:#8ea3be;stroke-width:1.6}.eb3{fill:none;stroke:#2fa0dc;stroke-width:1.9}
-        .no3 rect{fill:#13295b}.no3 text{fill:#fff;font-size:14px;font-weight:600}
-        .ns3 rect{fill:#eef1f5;stroke:#d3d9e2}.ns3 text{fill:#3a4a63;font-size:13.5px;font-weight:500}
-        .tp3 rect{fill:#e8f4fe;stroke:#8fcbf2}.tp3 .t{fill:#13295b;font:600 13px "JetBrains Mono",monospace}.tp3 .y{fill:#5b7aa0;font-size:11.5px}
-        .pr3{font:500 11.5px "JetBrains Mono",monospace;fill:#5b7aa0}
-      </style>
-      <!-- world_state -> /world_map -> amcl -->
-      <path class="e3" d="M230 74 H318" marker-end="url(#a3)"/>
-      <path class="e3" d="M480 74 C525 74 535 162 598 176" marker-end="url(#a3)"/>
-      <!-- lidar -> /scan -> amcl -->
-      <path class="e3" d="M230 192 H318" marker-end="url(#a3)"/>
-      <path class="e3" d="M480 192 H598" marker-end="url(#a3)"/>
-      <!-- kobuki + tf2 -> /odom /tf -> amcl -->
-      <path class="e3" d="M230 310 H318" marker-end="url(#a3)"/>
-      <path class="e3" d="M480 310 C525 310 535 218 598 206" marker-end="url(#a3)"/>
-      <!-- lifecycle_bringup -> amcl -->
-      <path class="eb3" d="M695 90 V164" marker-end="url(#a3b)"/>
-      <!-- amcl -> /amcl_pose, /particle_cloud, /tf -> rviz -->
-      <path class="eb3" d="M790 176 C835 176 845 110 888 110" marker-end="url(#a3b)"/>
-      <path class="eb3" d="M1070 110 C1108 110 1118 164 1148 176" marker-end="url(#a3b)"/>
-      <path class="e3" d="M790 192 H888" marker-end="url(#a3)"/>
-      <path class="e3" d="M1070 192 H1148" marker-end="url(#a3)"/>
-      <path class="e3" d="M790 208 C835 208 845 274 888 274" marker-end="url(#a3)"/>
-      <path class="e3" d="M1070 274 C1108 274 1118 214 1148 204" marker-end="url(#a3)"/>
-      <!-- RViz 2D Pose Estimate -> /initialpose -> amcl -->
-      <path class="eb3" d="M1240 220 V346 H695 V222" marker-end="url(#a3b)"/>
- 
-      <!-- Nodos -->
-      <g class="ns3"><rect x="30" y="54" width="200" height="40" rx="7"/><text x="130" y="79" text-anchor="middle">world_state_gui</text></g>
-      <g class="ns3"><rect x="30" y="172" width="200" height="40" rx="7"/><text x="130" y="197" text-anchor="middle">lidar_simulator</text></g>
-      <g class="ns3"><rect x="30" y="290" width="200" height="40" rx="7"/><text x="130" y="315" text-anchor="middle">kobuki + tf2_ros</text></g>
- 
-      <g class="no3"><rect x="595" y="46" width="200" height="42" rx="7"/><text x="695" y="72" text-anchor="middle">lifecycle_bringup</text></g>
-      <text class="pr3" x="695" y="36" text-anchor="middle">nav2_util · activa amcl</text>
- 
-      <g class="no3"><rect x="600" y="166" width="190" height="52" rx="7"/><text x="695" y="197" text-anchor="middle">amcl (nav2_amcl)</text></g>
- 
-      <g class="ns3"><rect x="1150" y="166" width="180" height="52" rx="7"/><text x="1240" y="197" text-anchor="middle">RViz2</text></g>
-      <text class="pr3" x="1240" y="152" text-anchor="middle">2D Pose Estimate</text>
- 
-      <!-- Tópicos -->
-      <g class="tp3"><rect x="320" y="52" width="160" height="44" rx="20"/><text class="t" x="400" y="71" text-anchor="middle">/world_map</text><text class="y" x="400" y="87" text-anchor="middle">OccupancyGrid</text></g>
-      <g class="tp3"><rect x="320" y="170" width="160" height="44" rx="20"/><text class="t" x="400" y="189" text-anchor="middle">/scan</text><text class="y" x="400" y="205" text-anchor="middle">LaserScan</text></g>
-      <g class="tp3"><rect x="320" y="288" width="160" height="44" rx="20"/><text class="t" x="400" y="307" text-anchor="middle">/odom · /tf</text><text class="y" x="400" y="323" text-anchor="middle">odom → base_link</text></g>
- 
-      <g class="tp3"><rect x="890" y="88" width="180" height="44" rx="20"/><text class="t" x="980" y="107" text-anchor="middle">/amcl_pose</text><text class="y" x="980" y="123" text-anchor="middle">PoseWithCovariance</text></g>
-      <g class="tp3"><rect x="890" y="170" width="180" height="44" rx="20"/><text class="t" x="980" y="189" text-anchor="middle">/particle_cloud</text><text class="y" x="980" y="205" text-anchor="middle">ParticleCloud</text></g>
-      <g class="tp3"><rect x="890" y="252" width="180" height="44" rx="20"/><text class="t" x="980" y="271" text-anchor="middle">/tf</text><text class="y" x="980" y="287" text-anchor="middle">world_map → odom</text></g>
-      <g class="tp3"><rect x="890" y="324" width="180" height="44" rx="20"/><text class="t" x="980" y="343" text-anchor="middle">/initialpose</text><text class="y" x="980" y="359" text-anchor="middle">2D Pose Estimate</text></g>
-    </svg></div>
-    <div class="row" style="justify-content:space-between;align-items:center">
-      <div class="legend">
-        <span><i style="background:var(--navy)"></i>AMCL / Lifecycle</span>
-        <span><i style="background:var(--sim);border:1px solid var(--sim-line)"></i>Simulador / RViz2</span>
-        <span><i style="background:var(--sky-bg);border:1px solid var(--sky-line)"></i>Tópicos</span>
-        <span><i style="background:var(--sky)"></i>Activación / estimación</span>
-      </div>
-      <span class="chip sm">ros2 launch proyecto_grupo_6_2026 simulador_amcl.xml</span>
-    </div>
-  </div>
-</section>
- 
-<!-- 3.2 AMCL VS MCL Y PARÁMETROS (P1 Y P2) -->
-<section class="slide" data-part="3" data-sec="AMCL y params">
+
+<!-- 3.1 AMCL VS MCL Y PARÁMETROS (P1 Y P2) -->
+<section class="slide" data-part="3" data-sec="AMCL y parámetros">
   <h2 class="title">AMCL vs. MCL y parámetros</h2>
-  <div class="sub">Actividad 3 · Preguntas 1 y 2 · localización adaptiva y configuración del nodo amcl</div>
-  <div class="body" style="display:grid;grid-template-columns:.88fr 1.32fr;gap:22px;align-items:stretch">
-    <!-- Columna izquierda: P1 -->
-    <!-- TODO: Act 3 · Pregunta 1 — Principal diferencia entre AMCL y MCL estudiado en clases -->
-    <div class="ph col" style="gap:12px">
-      <div class="ph-head">
-        <span class="chip">Pregunta 1</span>
-        <span class="ph-badge">TODO · RESPUESTA</span>
-      </div>
-      <div class="ph-q">¿Cuál es la principal diferencia entre AMCL y el MCL estudiado en clases?</div>
-      <p class="ph-body">[TODO: explicar con sus palabras cómo AMCL adapta dinámicamente la cantidad de partículas — ej. KLD-sampling según la incertidumbre / dispersión de la creencia — a diferencia del MCL clásico con N fijo.]</p>
-      <div class="box pad-sm col" style="gap:6px;margin-top:auto">
-        <div class="lbl">Contraste clave</div>
-        <p class="xs"><b>MCL (Lab 3):</b> <span class="ph-inline">[TODO: N fijo / nube global]</span></p>
-        <p class="xs"><b>AMCL (Nav2):</b> <span class="ph-inline">[TODO: N adaptivo / vecindad]</span></p>
-      </div>
+  <div class="sub">Actividad 3 · Preguntas 1 y 2</div>
+  <div class="body" style="display:grid;grid-template-columns:.85fr 1.35fr;gap:24px;align-items:stretch">
+    <div class="box pad col" style="gap:22px;justify-content:center">
+      <span class="chip" style="align-self:flex-start">Pregunta 1</span>
+      <div style="font-size:38px;font-weight:700;color:var(--navy);line-height:1.2;letter-spacing:-.015em">¿Cuál es la principal diferencia entre AMCL y el MCL estudiado en clases?</div>
     </div>
- 
-    <!-- Columna derecha: P2 (8 parámetros exactos del enunciado) -->
-    <!-- TODO: Act 3 · Pregunta 2 — Utilidad de cada uno de los 8 parámetros de amcl -->
+
     <div class="box pad-sm col" style="gap:8px">
-      <div class="ph-head" style="margin-bottom:0">
-        <div class="row" style="align-items:center;gap:10px"><span class="chip">Pregunta 2</span><span class="lbl">Parámetros del nodo amcl</span></div>
-        <span class="ph-badge">TODO · RESPUESTA</span>
-      </div>
-      <table class="tbl" style="font-size:13.5px">
-        <thead><tr><th>Parámetro</th><th>Valor</th><th>Utilidad (completar)</th></tr></thead>
+      <div class="row" style="align-items:center;gap:10px"><span class="chip">Pregunta 2</span><span class="lbl">Parámetros del nodo amcl</span></div>
+      <table class="tbl" style="font-size:14px">
+        <thead><tr><th>Parámetro</th><th>Valor</th><th>Utilidad</th></tr></thead>
         <tbody>
-          <tr><td class="c">global_frame_id</td><td class="c">world_map</td><td><span class="ph-inline">[TODO: marco global del mapa]</span></td></tr>
-          <tr><td class="c">base_frame_id</td><td class="c">base_link</td><td><span class="ph-inline">[TODO: marco base del robot]</span></td></tr>
-          <tr><td class="c">odom_frame_id</td><td class="c">odom</td><td><span class="ph-inline">[TODO: marco de odometría]</span></td></tr>
-          <tr><td class="c">robot_model_type</td><td class="c">DifferentialMotionModel</td><td><span class="ph-inline">[TODO: modelo cinemático diferencial]</span></td></tr>
-          <tr><td class="c">use_map_topic</td><td class="c">true</td><td><span class="ph-inline">[TODO: suscripción a tópico vs servicio]</span></td></tr>
-          <tr><td class="c">map_topic</td><td class="c">world_map</td><td><span class="ph-inline">[TODO: nombre del tópico del mapa]</span></td></tr>
-          <tr><td class="c">laser_max_beams</td><td class="c">181</td><td><span class="ph-inline">[TODO: máximo de rayos usados por update]</span></td></tr>
-          <tr><td class="c">min_particles</td><td class="c">250</td><td><span class="ph-inline">[TODO: mínimo de partículas permitidas]</span></td></tr>
+          <tr><td class="c">global_frame_id</td><td class="c">world_map</td><td>Frame del mapa; AMCL publica la TF <code>world_map → odom</code>.</td></tr>
+          <tr><td class="c">base_frame_id</td><td class="c">base_link</td><td>Frame del cuerpo del robot, cuya pose se estima.</td></tr>
+          <tr><td class="c">odom_frame_id</td><td class="c">odom</td><td>Frame de la odometría (<code>odom → base_link</code>).</td></tr>
+          <tr><td class="c">robot_model_type</td><td class="c">DifferentialMotionModel</td><td>Modelo de movimiento para predecir las partículas (robot diferencial).</td></tr>
+          <tr><td class="c">use_map_topic</td><td class="c">true</td><td>Recibe el mapa por tópico en vez de pedirlo por servicio.</td></tr>
+          <tr><td class="c">map_topic</td><td class="c">world_map</td><td>Nombre del tópico del que se lee el mapa.</td></tr>
+          <tr><td class="c">laser_max_beams</td><td class="c">181</td><td>Máximo de rayos del LIDAR usados en cada actualización.</td></tr>
+          <tr><td class="c">min_particles</td><td class="c">250</td><td>Cota inferior del número de partículas del filtro.</td></tr>
         </tbody>
       </table>
     </div>
   </div>
 </section>
- 
-<!-- 3.3 LIFECYCLE NODE (P3, P4 Y P5) -->
-<section class="slide" data-part="3" data-sec="Lifecycle">
+
+<!-- 3.2 LIFECYCLE NODE (P3, P4 Y P5) -->
+<section class="slide" data-part="3" data-sec="Lifecycle Node">
   <h2 class="title">Activación y Lifecycle Node</h2>
-  <div class="sub">Actividad 3 · Preguntas 3, 4 y 5 · máquina de estados de ROS2</div>
-  <div class="body col" style="gap:16px">
-    <!-- Diagrama SVG máquina de estados ROS2 Lifecycle -->
-    <div class="box tint" style="padding:14px 18px">
-      <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px">
-        <span class="lbl">Estados primarios y transiciones de un Lifecycle Node (ROS2)</span>
-        <span class="type">configure → activate → deactivate → cleanup → shutdown</span>
+  <div class="sub">Actividad 3 · Preguntas 3, 4 y 5</div>
+  <div class="body col" style="gap:18px">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+      <div class="box pad col" style="gap:10px">
+        <span class="chip" style="align-self:flex-start">Pregunta 3</span>
+        <div class="q">¿Cuál es el estado actual del nodo?</div>
+        <div class="formula" style="font-size:14px">$ ros2 lifecycle get amcl<br><b>unconfigured [1]</b></div>
+        <p class="xs">El nodo existe, pero aún no está configurado: no ha cargado parámetros ni recursos y no procesa datos.</p>
       </div>
-      <svg viewBox="0 0 1240 172" width="100%" style="display:block" font-family="Inter, sans-serif">
+      <div class="box pad col" style="gap:10px">
+        <span class="chip green" style="align-self:flex-start">Pregunta 4</span>
+        <div class="q">¿Cuál es el estado luego de la activación?</div>
+        <div class="formula" style="font-size:14px">$ ros2 run nav2_util lifecycle_bringup amcl<br><b>active [3]</b></div>
+        <p class="xs">Pasa por <code>configure</code> y <code>activate</code>: ya recibe <code>/scan</code>, mapa y pose inicial, y publica <code>/amcl_pose</code>, <code>/particle_cloud</code> y la TF.</p>
+      </div>
+    </div>
+
+    <div class="box pad col" style="gap:12px;flex:1">
+      <div class="row" style="align-items:center;gap:10px"><span class="chip dark">Pregunta 5</span><span class="q">¿Qué es un Lifecycle Node y cuáles son sus estados?</span></div>
+      <p class="qa">Es un nodo <b>administrado</b> por una máquina de estados: su inicio es ordenado y controlado (carga de parámetros y recursos antes de procesar datos), lo que permite arrancar y detener los nodos de Nav2 de forma determinista.</p>
+      <svg viewBox="0 0 1180 96" width="100%" style="display:block" font-family="Inter, sans-serif">
         <defs>
           <marker id="lc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2fa0dc"/></marker>
-          <marker id="lcg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7f97b6"/></marker>
         </defs>
-        <!-- Estados primarios -->
-        <rect x="24" y="42" width="210" height="58" rx="12" fill="#eef1f5" stroke="#c7d1df" stroke-width="1.6"/>
-        <text x="129" y="68" text-anchor="middle" style="font:700 16px 'JetBrains Mono',monospace;fill:#13295b">Unconfigured</text>
-        <text x="129" y="88" text-anchor="middle" style="font:500 12px Inter,sans-serif;fill:#6b7a90">estado inicial (id 1)</text>
- 
-        <rect x="350" y="42" width="210" height="58" rx="12" fill="#e8f4fe" stroke="#2fa0dc" stroke-width="1.8"/>
-        <text x="455" y="68" text-anchor="middle" style="font:700 16px 'JetBrains Mono',monospace;fill:#13295b">Inactive</text>
-        <text x="455" y="88" text-anchor="middle" style="font:500 12px Inter,sans-serif;fill:#1677c4">configurado, sin procesar (id 2)</text>
- 
-        <rect x="676" y="42" width="210" height="58" rx="12" fill="#13295b"/>
-        <text x="781" y="68" text-anchor="middle" style="font:700 16px 'JetBrains Mono',monospace;fill:#fff">Active</text>
-        <text x="781" y="88" text-anchor="middle" style="font:500 12px Inter,sans-serif;fill:#9dc9eb">operando normalmente (id 3)</text>
- 
-        <rect x="1002" y="42" width="210" height="58" rx="12" fill="#fdf0f0" stroke="#f2c2c2" stroke-width="1.6"/>
-        <text x="1107" y="68" text-anchor="middle" style="font:700 16px 'JetBrains Mono',monospace;fill:#d64545">Finalized</text>
-        <text x="1107" y="88" text-anchor="middle" style="font:500 12px Inter,sans-serif;fill:#b05656">estado terminal (id 4)</text>
- 
-        <!-- Flechas hacia adelante -->
-        <path d="M234 62 H346" stroke="#2fa0dc" stroke-width="2.2" marker-end="url(#lc)"/>
-        <text x="290" y="52" text-anchor="middle" style="font:600 12px 'JetBrains Mono',monospace;fill:#1677c4">configure</text>
-        <path d="M560 62 H672" stroke="#2fa0dc" stroke-width="2.2" marker-end="url(#lc)"/>
-        <text x="616" y="52" text-anchor="middle" style="font:600 12px 'JetBrains Mono',monospace;fill:#1677c4">activate</text>
-        <path d="M886 71 H998" stroke="#7f97b6" stroke-width="1.8" marker-end="url(#lcg)"/>
-        <text x="942" y="61" text-anchor="middle" style="font:600 12px 'JetBrains Mono',monospace;fill:#73839a">shutdown</text>
- 
-        <!-- Flechas de retorno -->
-        <path d="M676 84 H564" stroke="#7f97b6" stroke-width="1.8" marker-end="url(#lcg)"/>
-        <text x="620" y="102" text-anchor="middle" style="font:500 11.5px 'JetBrains Mono',monospace;fill:#73839a">deactivate</text>
-        <path d="M350 84 H238" stroke="#7f97b6" stroke-width="1.8" marker-end="url(#lcg)"/>
-        <text x="294" y="102" text-anchor="middle" style="font:500 11.5px 'JetBrains Mono',monospace;fill:#73839a">cleanup</text>
- 
-        <!-- Shutdown desde Unconfigured / Inactive -->
-        <path d="M129 100 V142 H1107 V104" fill="none" stroke="#b9c7da" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#lcg)"/>
-        <path d="M455 100 V142" fill="none" stroke="#b9c7da" stroke-width="1.4" stroke-dasharray="5 4"/>
-        <text x="620" y="158" text-anchor="middle" style="font:500 11.5px 'JetBrains Mono',monospace;fill:#73839a">shutdown (disponible desde Unconfigured, Inactive y Active) · + estados de transición: Configuring, Activating, Deactivating, CleaningUp, ShuttingDown, ErrorProcessing</text>
+        <rect x="4" y="22" width="220" height="50" rx="12" fill="#eef1f5" stroke="#c7d1df" stroke-width="1.6"/>
+        <text x="114" y="52" text-anchor="middle" style="font:700 16px 'JetBrains Mono',monospace;fill:#13295b">Unconfigured</text>
+        <rect x="324" y="22" width="220" height="50" rx="12" fill="#e8f4fe" stroke="#2fa0dc" stroke-width="1.8"/>
+        <text x="434" y="52" text-anchor="middle" style="font:700 16px 'JetBrains Mono',monospace;fill:#13295b">Inactive</text>
+        <rect x="644" y="22" width="220" height="50" rx="12" fill="#13295b"/>
+        <text x="754" y="52" text-anchor="middle" style="font:700 16px 'JetBrains Mono',monospace;fill:#fff">Active</text>
+        <rect x="964" y="22" width="212" height="50" rx="12" fill="#fdf0f0" stroke="#f2c2c2" stroke-width="1.6"/>
+        <text x="1070" y="52" text-anchor="middle" style="font:700 16px 'JetBrains Mono',monospace;fill:#d64545">Finalized</text>
+        <path d="M224 47 H320" stroke="#2fa0dc" stroke-width="2.2" marker-end="url(#lc)"/>
+        <text x="272" y="38" text-anchor="middle" style="font:600 12px 'JetBrains Mono',monospace;fill:#1677c4">configure</text>
+        <path d="M544 47 H640" stroke="#2fa0dc" stroke-width="2.2" marker-end="url(#lc)"/>
+        <text x="592" y="38" text-anchor="middle" style="font:600 12px 'JetBrains Mono',monospace;fill:#1677c4">activate</text>
+        <path d="M864 47 H960" stroke="#7f97b6" stroke-width="1.8" marker-end="url(#lc)"/>
+        <text x="912" y="38" text-anchor="middle" style="font:600 12px 'JetBrains Mono',monospace;fill:#73839a">shutdown</text>
       </svg>
-    </div>
- 
-    <!-- Respuestas P3, P4 y P5 -->
-    <div style="display:grid;grid-template-columns:.85fr .85fr 1.3fr;gap:18px;flex:1;min-height:0">
-      <!-- TODO: Act 3 · Pregunta 3 -->
-      <div class="ph col" style="gap:10px">
-        <div class="ph-head"><span class="chip">Pregunta 3</span><span class="ph-badge">TODO</span></div>
-        <div class="ph-q">Estado inicial de <code>amcl</code></div>
-        <div class="formula" style="font-size:12.5px;padding:8px 10px">$ ros2 lifecycle get amcl<br><b><span class="ph-inline">[TODO: salida exacta]</span></b></div>
-        <p class="ph-body">[TODO: explicar brevemente qué implica ese estado antes de activar.]</p>
-      </div>
- 
-      <!-- TODO: Act 3 · Pregunta 4 -->
-      <div class="ph col" style="gap:10px">
-        <div class="ph-head"><span class="chip green">Pregunta 4</span><span class="ph-badge">TODO</span></div>
-        <div class="ph-q">Estado luego de <code>lifecycle_bringup</code></div>
-        <div class="formula" style="font-size:12.5px;padding:8px 10px">$ ros2 run nav2_util lifecycle_bringup amcl<br><b><span class="ph-inline">[TODO: salida exacta]</span></b></div>
-        <p class="ph-body">[TODO: explicar qué habilita al quedar activo.]</p>
-      </div>
- 
-      <!-- TODO: Act 3 · Pregunta 5 -->
-      <div class="ph col" style="gap:10px">
-        <div class="ph-head"><span class="chip dark">Pregunta 5</span><span class="ph-badge">TODO · RESPUESTA</span></div>
-        <div class="ph-q">¿Qué es un Lifecycle Node y cuáles son sus estados?</div>
-        <p class="ph-body">[TODO: explicar por qué ROS2/Nav2 usa nodos administrados (inicio determinista, carga ordenada de parámetros y recursos sin procesar datos antes de tiempo) y describir claramente los <b>4 estados primarios</b> (<code>Unconfigured</code>, <code>Inactive</code>, <code>Active</code>, <code>Finalized</code>) y los <b>estados de transición</b>.]</p>
-      </div>
+      <p class="xs"><b>4 estados primarios:</b> <code>Unconfigured</code>, <code>Inactive</code>, <code>Active</code>, <code>Finalized</code>. <b>Estados de transición:</b> <code>Configuring</code>, <code>CleaningUp</code>, <code>Activating</code>, <code>Deactivating</code>, <code>ShuttingDown</code> y <code>ErrorProcessing</code>.</p>
     </div>
   </div>
 </section>
- 
-<!-- 3.4 POSE INICIAL Y PREGUNTAS DEL REPORTE -->
-<section class="slide" data-part="3" data-sec="Pose y análisis">
-  <h2 class="title">Pose localizada y pose inicial por defecto</h2>
-  <div class="sub">Actividad 3 · Reporte · covarianza, World State vs. RViz y set_initial_pose</div>
-  <div class="body" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch">
-    <!-- TODO: Act 3 · Reporte — Pregunta del círculo -->
-    <div class="ph col" style="gap:12px">
-      <div class="ph-head">
-        <span class="chip">Reporte · 1</span>
-        <span class="ph-badge">TODO · RESPUESTA</span>
-      </div>
-      <div class="ph-q">¿Qué simboliza el círculo que identifica al robot en el mapa?</div>
-      <p class="ph-body">[TODO: explicar el significado estadístico del círculo/elipse mostrado por el tópico <code>/amcl_pose</code> (<code>PoseWithCovarianceStamped</code>): incertidumbre/covarianza en posición (y cono/cuña en orientación) del filtro de partículas, y cómo se achica al converger.]</p>
+
+<!-- 3.3 REPORTE Y POSE EN RVIZ -->
+<section class="slide" data-part="3" data-sec="Reporte">
+  <h2 class="title">Pose localizada con AMCL</h2>
+  <div class="sub">Actividad 3 · Reporte · /amcl_pose en RViz2</div>
+  <div class="body" style="display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch">
+    <div class="box pad col" style="gap:12px">
+      <span class="chip" style="align-self:flex-start">Reporte · 1</span>
+      <div class="q" style="font-size:19px">¿Qué simboliza el círculo que identifica al robot en el mapa?</div>
+      <p class="qa">La <b>incertidumbre (covarianza)</b> de la posición estimada por AMCL: el robot está dentro del círculo con alta probabilidad. Se achica a medida que las partículas convergen.</p>
     </div>
- 
-    <!-- TODO: Act 3 · Reporte — World State vs RViz -->
-    <div class="ph col" style="gap:12px">
-      <div class="ph-head">
-        <span class="chip">Reporte · 2</span>
-        <span class="ph-badge">TODO · RESPUESTA</span>
-      </div>
-      <div class="ph-q">Relación entre posición en “World State” y en RViz. ¿Deben ser siempre exactamente iguales?</div>
-      <p class="ph-body">[TODO: contrastar la pose real/ground-truth del simulador (“World State”) vs. la pose estimada probabilísticamente por AMCL en RViz (<code>/amcl_pose</code>). Explicar claramente <b>si deben ser exactamente iguales o no</b>, y qué factores causan diferencias (ruido odometría/LIDAR, convergencia, pose inicial aproximada).]</p>
+    <div class="box pad col" style="gap:12px">
+      <span class="chip" style="align-self:flex-start">Reporte · 2</span>
+      <div class="q" style="font-size:19px">Relación entre la pose en “World State” y en RViz. ¿Deben ser siempre exactamente iguales?</div>
+      <p class="qa"><b>No.</b> World State muestra la pose <b>real</b> del simulador; RViz muestra la pose <b>estimada</b> por AMCL a partir de odometría, LIDAR y mapa. Deben ser cercanas, pero difieren por el ruido, la pose inicial aproximada y la naturaleza probabilística del filtro.</p>
     </div>
- 
-    <!-- TODO: Act 3 · Reporte — Pose inicial por defecto en AMCL -->
-    <div class="ph col" style="gap:12px">
-      <div class="ph-head">
-        <span class="chip dark">Reporte · 3</span>
-        <span class="ph-badge">TODO · RESPUESTA</span>
-      </div>
-      <div class="ph-q">¿Cómo establecer una pose inicial por defecto en AMCL?</div>
-      <p class="ph-body">[TODO: explicar cómo configurarlo vía parámetros de AMCL según la documentación oficial de Nav2 (sin usar “2D Pose Estimate” manual):]</p>
-      <div class="formula" style="font-size:13px;padding:10px 12px;margin-top:auto">
-        set_initial_pose: <span class="ph-inline">[TODO]</span><br>
-        initial_pose: <span class="ph-inline">[x, y, z, yaw]</span>
-      </div>
+    <div class="box pad col" style="gap:12px">
+      <span class="chip dark" style="align-self:flex-start">Reporte · 3</span>
+      <div class="q" style="font-size:19px">¿Cómo establecer una pose inicial por defecto en AMCL?</div>
+      <p class="qa">Con parámetros del nodo <code>amcl</code>, sin usar “2D Pose Estimate”:</p>
+      <div class="formula" style="font-size:14px;padding:10px 12px">set_initial_pose: true<br>initial_pose: {x: 0.5, y: 0.5, z: 0.0, yaw: 0.0}</div>
     </div>
   </div>
 </section>
- 
-<!-- 3.5 VISUALIZACIÓN AMCL -->
-<section class="slide" data-part="3" data-sec="Visualización">
-  <h2 class="title">Pose localizada con AMCL en RViz2</h2>
-  <div class="sub">Actividad 3 · Reporte · tópico /amcl_pose y comparación con World State</div>
-  <div class="body col" style="gap:14px">
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;flex:1;min-height:0">
-      <!-- TODO: Act 3 · Reporte — Captura de RViz con /amcl_pose visible -->
-      <div class="col" style="gap:8px;min-height:0">
-        <div class="shot ph-shot" style="flex:1;min-height:0">
-          <div class="ph-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="M21 15l-5-5L5 19"/></svg></div>
-          <div class="ph-title">TODO · Captura obligatoria: /amcl_pose en RViz2</div>
-          <div class="ph-desc">Mostrar el mapa, la flecha y el círculo de covarianza de /amcl_pose (y opcionalmente /particle_cloud).</div>
-        </div>
-        <p class="xs"><span class="num" style="width:22px;height:22px;font-size:11px;margin-right:8px">1</span>RViz2 · <code>/amcl_pose</code></p>
-      </div>
- 
-      <!-- TODO: Captura simultánea de World State para comparar poses -->
-      <div class="col" style="gap:8px;min-height:0">
-        <div class="shot ph-shot" style="flex:1;min-height:0">
-          <div class="ph-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="M21 15l-5-5L5 19"/></svg></div>
-          <div class="ph-title">TODO · Captura: World State en el mismo instante</div>
-          <div class="ph-desc">Captura del simulador “World State” para contrastar visualmente la pose real vs. estimada en RViz2.</div>
-        </div>
-        <p class="xs"><span class="num" style="width:22px;height:22px;font-size:11px;margin-right:8px">2</span>Simulador · <code>World State</code></p>
-      </div>
-    </div>
-    <div class="note"><p class="xs"><b>Observación:</b> <span class="ph-inline">[TODO: describir brevemente cómo evoluciona el círculo de covarianza al mover el robot con teleop.]</span></p></div>
-  </div>
-</section>
- 
+
 <!-- ==================== ACTIVIDAD 04 · PORTADA ==================== -->
 <section class="slide cover part-cover" data-part="4" data-cover="4">
   <div class="p-pills">
@@ -958,161 +779,52 @@ b,strong{font-weight:700;color:var(--navy)}
   <h1>Navegación con Nav2</h1>
   <div class="p-sub">navigation2.xml · Stack completo, análisis LIDAR y demostración</div>
   <div class="p-secs">
-    <div class="p-sec"><span>4.1</span>Arquitectura Nav2</div>
-    <div class="p-sec"><span>4.2</span>Flujo e integración</div>
-    <div class="p-sec"><span>4.3</span>Análisis LIDAR (P1)</div>
-    <div class="p-sec"><span>4.4</span>Demostración</div>
+    <div class="p-sec"><span>4.1</span>Integración Nav2</div>
+    <div class="p-sec"><span>4.2</span>Pregunta y demo</div>
   </div>
 </section>
- 
-<!-- 4.1 ARQUITECTURA NAV2 -->
-<section class="slide" data-part="4" data-sec="Arquitectura">
+
+<!-- 4.1 INTEGRACIÓN NAV2 -->
+<section class="slide" data-part="4" data-sec="Integración Nav2">
   <h2 class="title">navigation2.xml</h2>
-  <div class="sub">Arquitectura completa: Simulador + TF2 + AMCL + Stack Nav2 + RViz2</div>
-  <div class="body col" style="justify-content:center;gap:16px">
-    <div class="box tint" style="padding:16px 18px"><svg viewBox="0 0 1360 390" width="100%" style="display:block" font-family="Inter, sans-serif">
-      <defs>
-        <marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7f97b6"/></marker>
-        <marker id="a4b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2fa0dc"/></marker>
-      </defs>
-      <style>
-        .e4{fill:none;stroke:#8ea3be;stroke-width:1.6}.eb4{fill:none;stroke:#2fa0dc;stroke-width:1.9}
-        .no4 rect{fill:#13295b}.no4 text{fill:#fff;font-size:14px;font-weight:600}
-        .ns4 rect{fill:#eef1f5;stroke:#d3d9e2}.ns4 text{fill:#3a4a63;font-size:13.5px;font-weight:500}
-        .tp4 rect{fill:#e8f4fe;stroke:#8fcbf2}.tp4 .t{fill:#13295b;font:600 13px "JetBrains Mono",monospace}.tp4 .y{fill:#5b7aa0;font-size:11.5px}
-        .pr4{font:500 11.5px "JetBrains Mono",monospace;fill:#5b7aa0}
-      </style>
-      <!-- Simulador -> tópicos -> AMCL & Nav2 -->
-      <path class="e4" d="M235 84 H310" marker-end="url(#a4)"/>
-      <path class="e4" d="M475 84 H552" marker-end="url(#a4)"/>
-      <path class="e4" d="M235 194 H310" marker-end="url(#a4)"/>
-      <path class="e4" d="M475 194 C515 194 515 110 552 104" marker-end="url(#a4)"/>
-      <path class="e4" d="M475 194 C515 194 515 244 552 252" marker-end="url(#a4)"/>
-      <!-- AMCL -> /tf & /amcl_pose -> Nav2 & RViz -->
-      <path class="e4" d="M675 118 V154" marker-end="url(#a4)"/>
-      <path class="e4" d="M675 200 V228" marker-end="url(#a4)"/>
-      <path class="e4" d="M798 84 H908" marker-end="url(#a4)"/>
-      <path class="e4" d="M1080 84 C1120 84 1126 146 1158 156" marker-end="url(#a4)"/>
-      <!-- Nav2 -> /plan (/global_path) -> RViz -->
-      <path class="eb4" d="M850 258 H908" marker-end="url(#a4b)"/>
-      <path class="eb4" d="M1080 258 C1120 258 1126 196 1158 186" marker-end="url(#a4b)"/>
-      <!-- Nav2 -> /cmd_vel -> Simulador -->
-      <path class="eb4" d="M635 304 V348 H477" marker-end="url(#a4b)"/>
-      <path class="eb4" d="M312 348 H132 V222" marker-end="url(#a4b)"/>
-      <!-- RViz (2D Nav Goal) -> /goal_pose -> Nav2 -->
-      <path class="eb4" d="M1245 204 V348 H1082" marker-end="url(#a4b)"/>
-      <path class="eb4" d="M910 348 H765 V306" marker-end="url(#a4b)"/>
- 
-      <!-- Nodos -->
-      <g class="ns4"><rect x="30" y="62" width="205" height="44" rx="7"/><text x="132" y="89" text-anchor="middle">world_state_gui</text></g>
-      <g class="ns4"><rect x="30" y="172" width="205" height="48" rx="7"/><text x="132" y="201" text-anchor="middle">kobuki + lidar + tf2</text></g>
- 
-      <g class="no4"><rect x="555" y="62" width="240" height="54" rx="7"/><text x="675" y="94" text-anchor="middle">amcl (nav2_amcl)</text></g>
- 
-      <!-- Stack Nav2 -->
-      <rect x="545" y="226" width="305" height="78" rx="10" fill="#13295b"/>
-      <text x="697" y="252" text-anchor="middle" style="font:700 14px Inter,sans-serif;fill:#fff">nav2_bringup (navigation_launch.py)</text>
-      <text x="697" y="272" text-anchor="middle" style="font:500 11px 'JetBrains Mono',monospace;fill:#9dc9eb">BT · Planner · Controller · Costmaps</text>
-      <text x="697" y="291" text-anchor="middle" style="font:500 11px 'JetBrains Mono',monospace;fill:#7cc4f0">params/nav2_params.yaml</text>
- 
-      <g class="ns4"><rect x="1160" y="144" width="170" height="58" rx="7"/><text x="1245" y="178" text-anchor="middle">RViz2</text></g>
-      <text class="pr4" x="1245" y="132" text-anchor="middle">config/config.rviz</text>
- 
-      <!-- Tópicos -->
-      <g class="tp4"><rect x="312" y="62" width="162" height="44" rx="20"/><text class="t" x="393" y="81" text-anchor="middle">/world_map</text><text class="y" x="393" y="97" text-anchor="middle">OccupancyGrid</text></g>
-      <g class="tp4"><rect x="312" y="172" width="162" height="44" rx="20"/><text class="t" x="393" y="191" text-anchor="middle">/scan · /odom</text><text class="y" x="393" y="207" text-anchor="middle">LaserScan · Odom</text></g>
-      <g class="tp4"><rect x="580" y="156" width="190" height="44" rx="20"/><text class="t" x="675" y="175" text-anchor="middle">/tf · /amcl_pose</text><text class="y" x="675" y="191" text-anchor="middle">world_map → odom</text></g>
-      <g class="tp4"><rect x="910" y="62" width="170" height="44" rx="20"/><text class="t" x="995" y="81" text-anchor="middle">/amcl_pose</text><text class="y" x="995" y="97" text-anchor="middle">PoseWithCovariance</text></g>
-      <g class="tp4"><rect x="910" y="236" width="170" height="44" rx="20"/><text class="t" x="995" y="255" text-anchor="middle">/plan (global_path)</text><text class="y" x="995" y="271" text-anchor="middle">nav_msgs/Path</text></g>
-      <g class="tp4"><rect x="312" y="326" width="162" height="44" rx="20"/><text class="t" x="393" y="345" text-anchor="middle">/cmd_vel</text><text class="y" x="393" y="361" text-anchor="middle">Twist</text></g>
-      <g class="tp4"><rect x="910" y="326" width="170" height="44" rx="20"/><text class="t" x="995" y="345" text-anchor="middle">/goal_pose</text><text class="y" x="995" y="361" text-anchor="middle">2D Nav Goal</text></g>
-    </svg></div>
-    <div class="row" style="justify-content:space-between;align-items:center">
-      <div class="legend">
-        <span><i style="background:var(--navy)"></i>AMCL / Stack Nav2</span>
-        <span><i style="background:var(--sim);border:1px solid var(--sim-line)"></i>Simulador / RViz2</span>
-        <span><i style="background:var(--sky-bg);border:1px solid var(--sky-line)"></i>Tópicos</span>
-        <span><i style="background:var(--sky)"></i>Flujo de navegación</span>
-      </div>
-      <span class="chip sm">ros2 launch proyecto_grupo_6_2026 navigation2.xml</span>
-    </div>
-  </div>
-</section>
- 
-<!-- 4.2 FLUJO TEMPORAL E INTEGRACIÓN -->
-<section class="slide" data-part="4" data-sec="Flujo e integración">
-  <h2 class="title">Secuencia de navegación e integración</h2>
-  <div class="sub">De 2D Nav Goal a /cmd_vel · configuración del paquete y RViz automático</div>
-  <div class="body" style="display:grid;grid-template-columns:1.35fr 1fr;gap:24px;align-items:stretch">
-    <!-- Secuencia temporal (valorada muy bien en Lab 3) -->
-    <div class="box tint" style="padding:12px 16px;display:flex;flex-direction:column">
-      <div class="lbl" style="margin-bottom:6px">Secuencia de mensajes en navegación autónoma</div>
-      <svg viewBox="0 0 740 440" width="100%" style="flex:1;display:block" font-family="Inter, sans-serif">
+  <div class="sub">Simulador + TF2 + AMCL + Nav2 + RViz2 en un solo launch</div>
+  <div class="body col" style="justify-content:center;gap:18px">
+    <div class="box tint" style="padding:22px 24px">
+      <svg viewBox="0 0 1180 150" width="100%" style="display:block" font-family="Inter, sans-serif">
         <defs>
-          <marker id="sq4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2fa0dc"/></marker>
-          <marker id="sq4g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7f97b6"/></marker>
+          <marker id="n4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2fa0dc"/></marker>
         </defs>
-        <style>
-          .ll4{stroke:#c6d3e3;stroke-dasharray:4 5;stroke-width:1.3}
-          .hd4 rect{fill:#13295b}.hd4 text{fill:#fff;font-size:13px;font-weight:600}
-          .hs4 rect{fill:#eef1f5;stroke:#d3d9e2}.hs4 text{fill:#3a4a63;font-size:13px;font-weight:500}
-          .ml4{font:600 12.5px "JetBrains Mono",monospace;fill:#13295b}
-          .nc4 circle{fill:#13295b}.nc4 text{fill:#fff;font:600 10.5px "JetBrains Mono",monospace}
-        </style>
-        <g class="hs4"><rect x="20" y="8" width="130" height="34" rx="6"/><text x="85" y="30" text-anchor="middle">RViz2</text></g>
-        <g class="hd4"><rect x="210" y="8" width="140" height="34" rx="6"/><text x="280" y="30" text-anchor="middle">AMCL</text></g>
-        <g class="hd4"><rect x="410" y="8" width="140" height="34" rx="6"/><text x="480" y="30" text-anchor="middle">Nav2 Stack</text></g>
-        <g class="hs4"><rect x="600" y="8" width="120" height="34" rx="6"/><text x="660" y="30" text-anchor="middle">Simulador</text></g>
- 
-        <line class="ll4" x1="85" y1="42" x2="85" y2="430"/><line class="ll4" x1="280" y1="42" x2="280" y2="430"/>
-        <line class="ll4" x1="480" y1="42" x2="480" y2="430"/><line class="ll4" x1="660" y1="42" x2="660" y2="430"/>
- 
-        <g class="nc4"><circle cx="102" cy="74" r="10"/><text x="102" y="78" text-anchor="middle">1</text></g>
-        <text class="ml4" x="120" y="78">/initialpose (o default)</text>
-        <line x1="85" y1="88" x2="278" y2="88" stroke="#2fa0dc" stroke-width="1.9" marker-end="url(#sq4)"/>
- 
-        <g class="nc4"><circle cx="298" cy="116" r="10"/><text x="298" y="120" text-anchor="middle">2</text></g>
-        <text class="ml4" x="315" y="120">/amcl_pose + TF</text>
-        <line x1="280" y1="130" x2="478" y2="130" stroke="#7f97b6" stroke-width="1.6" marker-end="url(#sq4g)"/>
- 
-        <g class="nc4"><circle cx="102" cy="166" r="10"/><text x="102" y="170" text-anchor="middle">3</text></g>
-        <text class="ml4" x="120" y="170">2D Nav Goal → /goal_pose</text>
-        <line x1="85" y1="180" x2="478" y2="180" stroke="#2fa0dc" stroke-width="2" marker-end="url(#sq4)"/>
- 
-        <g class="nc4"><circle cx="462" cy="214" r="10"/><text x="462" y="218" text-anchor="middle">4</text></g>
-        <text class="ml4" x="180" y="218">/plan (global_path)</text>
-        <line x1="480" y1="228" x2="87" y2="228" stroke="#2fa0dc" stroke-width="1.9" marker-end="url(#sq4)"/>
- 
-        <!-- Lazo cerrado -->
-        <rect x="248" y="256" width="444" height="148" rx="10" fill="#e8f4fe" fill-opacity=".55" stroke="#9fd0f3" stroke-dasharray="5 4"/>
-        <text x="680" y="276" text-anchor="end" style="font:600 11.5px 'JetBrains Mono',monospace;fill:#1677c4">lazo de control hasta alcanzar goal</text>
- 
-        <g class="nc4"><circle cx="498" cy="298" r="10" style="fill:#2fa0dc"/><text x="498" y="302" text-anchor="middle">5</text></g>
-        <text class="ml4" x="518" y="302">/cmd_vel</text>
-        <line x1="480" y1="312" x2="658" y2="312" stroke="#2fa0dc" stroke-width="1.9" marker-end="url(#sq4)"/>
- 
-        <text class="ml4" x="498" y="344">/odom · /scan</text>
-        <line x1="660" y1="354" x2="282" y2="354" stroke="#7f97b6" stroke-width="1.6" marker-end="url(#sq4g)"/>
- 
-        <text class="ml4" x="316" y="384">actualiza pose y costmaps</text>
-        <line x1="280" y1="394" x2="478" y2="394" stroke="#7f97b6" stroke-width="1.6" marker-end="url(#sq4g)"/>
+        <rect x="4" y="40" width="210" height="70" rx="10" fill="#eef1f5" stroke="#d3d9e2"/>
+        <text x="109" y="70" text-anchor="middle" style="font:600 15px Inter,sans-serif;fill:#3a4a63">Simulador + TF2</text>
+        <text x="109" y="92" text-anchor="middle" style="font:500 12px 'JetBrains Mono',monospace;fill:#5b7aa0">kobuki · lidar · world_state</text>
+        <rect x="314" y="40" width="210" height="70" rx="10" fill="#13295b"/>
+        <text x="419" y="70" text-anchor="middle" style="font:600 15px Inter,sans-serif;fill:#fff">AMCL</text>
+        <text x="419" y="92" text-anchor="middle" style="font:500 12px 'JetBrains Mono',monospace;fill:#9dc9eb">world_map → odom</text>
+        <rect x="624" y="40" width="270" height="70" rx="10" fill="#13295b"/>
+        <text x="759" y="70" text-anchor="middle" style="font:600 15px Inter,sans-serif;fill:#fff">Stack Nav2</text>
+        <text x="759" y="92" text-anchor="middle" style="font:500 12px 'JetBrains Mono',monospace;fill:#9dc9eb">nav2_params.yaml → /cmd_vel</text>
+        <rect x="994" y="40" width="182" height="70" rx="10" fill="#eef1f5" stroke="#d3d9e2"/>
+        <text x="1085" y="70" text-anchor="middle" style="font:600 15px Inter,sans-serif;fill:#3a4a63">RViz2</text>
+        <text x="1085" y="92" text-anchor="middle" style="font:500 12px 'JetBrains Mono',monospace;fill:#5b7aa0">config.rviz</text>
+        <path d="M214 75 H310" stroke="#2fa0dc" stroke-width="2.2" marker-end="url(#n4)"/>
+        <path d="M524 75 H620" stroke="#2fa0dc" stroke-width="2.2" marker-end="url(#n4)"/>
+        <path d="M894 75 H990" stroke="#2fa0dc" stroke-width="2.2" marker-end="url(#n4)"/>
+        <path d="M759 40 V14 H109 V36" fill="none" stroke="#7f97b6" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#n4)"/>
+        <text x="434" y="10" text-anchor="middle" style="font:600 12px 'JetBrains Mono',monospace;fill:#73839a">/cmd_vel</text>
       </svg>
     </div>
- 
-    <!-- Columna derecha: cambios en el paquete -->
-    <div class="col" style="gap:14px">
-      <!-- TODO: confirmar los detalles reales de CMakeLists.txt, navigation2.xml y config.rviz -->
-      <div class="ph col" style="gap:8px">
-        <div class="ph-head"><span class="chip">CMakeLists.txt</span><span class="ph-badge">TODO</span></div>
-        <p class="ph-body">[TODO: cómo instalaron <code>params/nav2_params.yaml</code> (y <code>config/</code>, <code>launch/</code>) para que sea accesible en tiempo de ejecución vía <code>find-pkg-share</code>.]</p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+      <div class="box pad-sm col" style="gap:6px">
+        <div class="lbl">CMakeLists.txt</div>
+        <p class="xs">Se instalan <code>launch/</code>, <code>config/</code> y <code>params/</code> (con <code>nav2_params.yaml</code>) para que sean accesibles con <code>find-pkg-share</code>.</p>
       </div>
-      <div class="ph col" style="gap:8px">
-        <div class="ph-head"><span class="chip">navigation2.xml</span><span class="ph-badge">TODO</span></div>
-        <p class="ph-body">[TODO: inclusión de <code>nav2_bringup/launch/navigation_launch.py</code> con <code>params_file</code> + auto-carga de <code>config.rviz</code> en el nodo <code>rviz2</code> (<code>args="-d ..."</code>).]</p>
+      <div class="box pad-sm col" style="gap:6px">
+        <div class="lbl">navigation2.xml</div>
+        <p class="xs">Incluye <code>nav2_bringup/navigation_launch.py</code> con <code>params_file</code> y lanza <code>rviz2</code> con <code>-d config.rviz</code>.</p>
       </div>
-      <div class="box pad-sm col" style="gap:6px;margin-top:auto">
-        <div class="lbl">Tópicos preconfigurados en RViz2</div>
-        <div class="row" style="flex-wrap:wrap;gap:8px;margin-top:4px">
+      <div class="box pad-sm col" style="gap:6px">
+        <div class="lbl">Visible al iniciar en RViz2</div>
+        <div class="row" style="flex-wrap:wrap;gap:8px;margin-top:2px">
           <span class="chip sm">/world_map</span>
           <span class="chip sm">/amcl_pose</span>
           <span class="chip sm">/scan</span>
@@ -1122,74 +834,27 @@ b,strong{font-weight:700;color:var(--navy)}
     </div>
   </div>
 </section>
- 
-<!-- 4.3 ANÁLISIS LIDAR (PREGUNTA 1 DE ACT 4) -->
-<section class="slide" data-part="4" data-sec="Análisis LIDAR">
+
+<!-- 4.2 PREGUNTA LIDAR + DEMO -->
+<section class="slide" data-part="4" data-sec="Pregunta y demo">
   <h2 class="title">Coherencia de las lecturas del LIDAR</h2>
-  <div class="sub">Actividad 4 · Pregunta 1 · contraste entre /scan y la geometría del mapa</div>
-  <div class="body" style="display:grid;grid-template-columns:1.15fr 1fr;gap:24px;align-items:stretch">
-    <!-- TODO: Act 4 · P1 — Insertar captura de RViz mostrando /scan superpuesto a las paredes del mapa -->
-    <div class="col" style="gap:8px;min-height:0">
-      <div class="shot ph-shot" style="flex:1;min-height:0">
-        <div class="ph-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="M21 15l-5-5L5 19"/></svg></div>
-        <div class="ph-title">TODO · Captura: Lecturas /scan sobre el mapa en RViz2</div>
-        <div class="ph-desc">Captura con zoom donde se distinga claramente si los puntos del LIDAR coinciden o presentan desfase respecto a los muros del mapa.</div>
-      </div>
-      <p class="xs"><span class="num" style="width:22px;height:22px;font-size:11px;margin-right:8px">1</span>RViz2 · <code>/scan</code> vs. <code>/world_map</code></p>
+  <div class="sub">Actividad 4 · Pregunta 1 · demostración en vivo</div>
+  <div class="body col" style="gap:16px">
+    <div style="font-size:30px;font-weight:700;color:var(--navy);line-height:1.2;letter-spacing:-.012em">¿Las lecturas del Lidar son coherentes con la geometría del mapa? En caso de que no, ¿por qué ocurren las discrepancias?</div>
+
+    <div class="box pad" style="background:var(--navy);border-color:var(--navy);display:flex;align-items:center;gap:22px">
+      <span class="chip" style="background:var(--sky);border-color:var(--sky);color:var(--navy);flex:none">Causa principal</span>
+      <div style="font-size:26px;font-weight:700;color:#fff;line-height:1.25">AMCL tarda en estabilizar la pose respecto a la odometría: mientras <code style="color:#7cc4f0">world_map → odom</code> se corrige, el scan se ve desfasado del mapa.</div>
     </div>
- 
-    <!-- TODO: Act 4 · Pregunta 1 — Respuesta explícita sobre coherencia y causa de discrepancias -->
-    <div class="col" style="gap:16px">
-      <div class="ph col" style="flex:1;gap:12px">
-        <div class="ph-head">
-          <span class="chip">Pregunta 1</span>
-          <span class="ph-badge">TODO · RESPUESTA</span>
-        </div>
-        <div class="ph-q">¿Las lecturas del Lidar visualizadas son coherentes con la geometría del mapa?</div>
-        <p class="ph-body"><b>Observación directa:</b> [TODO: responder claramente Sí / Parcialmente / No y describir qué se observa en RViz — ej. alineación en general, desfases en esquinas o al rotar/desplazarse.]</p>
-      </div>
- 
-      <div class="ph col" style="flex:1;gap:12px">
-        <div class="ph-head">
-          <span class="chip red">Discrepancias</span>
-          <span class="ph-badge">TODO · RESPUESTA</span>
-        </div>
-        <div class="ph-q">En caso de haber discrepancias, ¿por qué ocurren?</div>
-        <p class="ph-body">[TODO: explicar las causas técnicas observadas — ej. diferencia entre la pose real y la pose estimada por AMCL (<code>world_map → odom</code>), error/deriva de odometría entre actualizaciones, ruido del LIDAR, resolución/discretización de la grilla o latencia en TF.]</p>
-      </div>
+
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px">
+      <div class="box pad-sm col" style="gap:6px"><div class="lbl">Pose inicial</div><p class="xs">Aproximada o mal orientada: las partículas empiezan lejos de la real.</p></div>
+      <div class="box pad-sm col" style="gap:6px"><div class="lbl">Deriva de odometría</div><p class="xs">El error se acumula entre una corrección de AMCL y la siguiente.</p></div>
+      <div class="box pad-sm col" style="gap:6px"><div class="lbl">Ruido del LIDAR</div><p class="xs">Lecturas con ruido y rayos limitados (181) alteran la estimación.</p></div>
+      <div class="box pad-sm col" style="gap:6px"><div class="lbl">Resolución y latencia</div><p class="xs">Discretización de la grilla (0.05 m) y retrasos de TF entre nodos.</p></div>
     </div>
-  </div>
-</section>
- 
-<!-- 4.4 DEMOSTRACIÓN Y RESULTADOS -->
-<section class="slide" data-part="4" data-sec="Demostración">
-  <h2 class="title">Demostración de navegación autónoma</h2>
-  <div class="sub">Actividad 4 · Ruta global planeada hacia una pose objetivo no trivial</div>
-  <div class="body col" style="gap:14px">
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;flex:1;min-height:0">
-      <!-- TODO: Captura 1 — Ruta global planeada (global_path) al enviar 2D Nav Goal -->
-      <div class="col" style="gap:8px;min-height:0">
-        <div class="shot ph-shot" style="flex:1;min-height:0">
-          <div class="ph-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="M21 15l-5-5L5 19"/></svg></div>
-          <div class="ph-title">TODO · Captura 1: Planificación de ruta (2D Nav Goal)</div>
-          <div class="ph-desc">RViz2 mostrando simultáneamente: Mapa, Pose AMCL, Lecturas LIDAR y Ruta global planeada (global_path).</div>
-        </div>
-        <p class="xs"><span class="num" style="width:22px;height:22px;font-size:11px;margin-right:8px">1</span>Envío de <code>2D Nav Goal</code> y <code>global_path</code></p>
-      </div>
- 
-      <!-- TODO: Captura 2 — Llegada a la pose objetivo -->
-      <div class="col" style="gap:8px;min-height:0">
-        <div class="shot ph-shot" style="flex:1;min-height:0">
-          <div class="ph-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="M21 15l-5-5L5 19"/></svg></div>
-          <div class="ph-title">TODO · Captura 2: Robot en pose objetivo</div>
-          <div class="ph-desc">RViz2 (y/o World State) confirmando la llegada a la pose arbitraria no trivial sorteando obstáculos de la bodega.</div>
-        </div>
-        <p class="xs"><span class="num" style="width:22px;height:22px;font-size:11px;margin-right:8px">2</span>Llegada a destino</p>
-      </div>
-    </div>
- 
-    <!-- Checklist de requisitos de la demo -->
-    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
+
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:auto">
       <div class="chk"><span class="dot"></span><span><b>Launch único</b> + RViz preconfig.</span></div>
       <div class="chk"><span class="dot"></span><span><b>Mapa</b> + <b>Pose AMCL</b></span></div>
       <div class="chk"><span class="dot"></span><span><b>LIDAR</b> + <b>global_path</b></span></div>
@@ -1197,10 +862,10 @@ b,strong{font-weight:700;color:var(--navy)}
     </div>
   </div>
 </section>
- 
+
 </main>
 <div class="hint" id="hint">← → para navegar · clic en pestañas para saltar · Ctrl+P para exportar PDF</div>
- 
+
 <script>
 (function(){
   const deck = document.getElementById('deck');
@@ -1212,8 +877,7 @@ b,strong{font-weight:700;color:var(--navy)}
     {id:'3', num:'03', label:'AMCL'},
     {id:'4', num:'04', label:'Nav2'}
   ];
- 
-  // Mapa de secciones por parte y destino de portada por parte
+
   const partCovers = {};
   const partSecs = {'1':[], '2':[], '3':[], '4':[]};
   slides.forEach((s, idx) => {
@@ -1221,22 +885,20 @@ b,strong{font-weight:700;color:var(--navy)}
     if (s.dataset.cover) partCovers[p] = idx;
     if (s.dataset.sec && partSecs[p]) partSecs[p].push({name: s.dataset.sec, idx});
   });
- 
-  // Envolver en frame escalable y construir rail + barra de secciones + paginación
+
   slides.forEach((s, i) => {
     const f = document.createElement('div');
     f.className = 'frame'; f.id = 's' + (i + 1);
     s.parentNode.insertBefore(f, s); f.appendChild(s);
- 
+
     const p = s.dataset.part;
     const isCover = s.classList.contains('cover');
- 
+
     if (isCover) {
       const pg = document.createElement('div');
       pg.className = 'pg'; pg.textContent = (i + 1) + ' / ' + total;
       s.appendChild(pg);
     } else {
-      // Rail lateral de actividades
       const rail = document.createElement('nav');
       rail.className = 'rail';
       partsMeta.forEach(pm => {
@@ -1251,8 +913,7 @@ b,strong{font-weight:700;color:var(--navy)}
         rail.appendChild(btn);
       });
       s.appendChild(rail);
- 
-      // Barra inferior de secciones de la actividad activa
+
       const bar = document.createElement('div');
       bar.className = 'secbar';
       const stabs = document.createElement('div');
@@ -1275,7 +936,7 @@ b,strong{font-weight:700;color:var(--navy)}
       s.appendChild(bar);
     }
   });
- 
+
   const frames = [...deck.querySelectorAll('.frame')];
   function fit(){
     frames.forEach(f => {
@@ -1307,4 +968,3 @@ b,strong{font-weight:700;color:var(--navy)}
 </script>
 </body>
 </html>
- 

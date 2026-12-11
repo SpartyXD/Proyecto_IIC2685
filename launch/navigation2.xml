@@ -1,5 +1,6 @@
 <launch>
-  <node pkg="rviz2" exec="rviz2" name="rviz" output="screen" />
+  <node pkg="rviz2" exec="rviz2" name="rviz" output="screen"
+    args="-d $(find-pkg-share proyecto_grupo_6_2026)/config/config.rviz" />
 
   <node pkg="very_simple_robot_simulator" name="kobuki_simulator" exec="kobuki_simulator.py" output="screen" >
     <param name="initial_x" value="0.5" />
